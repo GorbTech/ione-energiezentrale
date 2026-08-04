@@ -17,7 +17,7 @@ const SRC = path.join(ROOT, 'ez');
 const OUT = path.join(ROOT, 'dist');
 
 /* Load order matters: each file registers itself on `window`. */
-const ENTRIES = ['icons.jsx', 'sections.jsx', 'configurator.jsx', 'app.jsx'];
+const ENTRIES = ['icons.jsx', 'sections.jsx', 'sprsun-section.jsx', 'configurator.jsx', 'app.jsx'];
 
 function build() {
   const Babel = require('./vendor/babel-standalone.js');
