@@ -1,0 +1,41 @@
+/* ============================================================
+   iONE — Spacing, radius, sizing
+   8px base grid. Industrial layouts: generous gutters,
+   restrained radii (hardware is mostly square with soft corners).
+   ============================================================ */
+
+:root {
+  /* Spacing scale (8px base) */
+  --space-0:  0;
+  --space-1:  0.25rem;  /* 4 */
+  --space-2:  0.5rem;   /* 8 */
+  --space-3:  0.75rem;  /* 12 */
+  --space-4:  1rem;     /* 16 */
+  --space-5:  1.5rem;   /* 24 */
+  --space-6:  2rem;     /* 32 */
+  --space-7:  3rem;     /* 48 */
+  --space-8:  4rem;     /* 64 */
+  --space-9:  6rem;     /* 96 */
+  --space-10: 8rem;     /* 128 */
+
+  /* Radius — hardware-inspired: small soft corners, never pill-by-default */
+  --radius-xs:   3px;
+  --radius-sm:   6px;
+  --radius-md:   10px;
+  --radius-lg:   14px;
+  --radius-xl:   20px;
+  --radius-2xl:  28px;
+  --radius-pill: 999px;
+
+  /* Layout */
+  --container-max: 1200px;  /* @kind spacing */
+  --container-wide: 1360px;  /* @kind spacing */
+  --gutter: clamp(1.25rem, 4vw, 3rem);  /* @kind spacing */
+
+  /* Control sizing */
+  --control-h-sm: 34px;
+  --control-h-md: 42px;
+  --control-h-lg: 52px;
+  --border-w: 1px;  /* @kind spacing */
+  --border-w-strong: 1.5px;  /* @kind spacing */
+}

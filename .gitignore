@@ -1,0 +1,22 @@
+# Build output — serve.js runs build() on boot, so a clone rebuilds itself.
+/dist/
+
+# Runtime caches. solar-cache.json is PVGIS answers keyed by postcode:
+# regenerable, and it grows with every visitor.
+/data/
+
+# Secrets. None are committed today; this is here so none ever are.
+.env
+.env.*
+*.pem
+*.key
+
+# Editor and OS noise
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# Nothing here is npm-installed — vendor/ is deliberately committed, because
+# the project has no package.json and the browser loads those files directly.
+node_modules/

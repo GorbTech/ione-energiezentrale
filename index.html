@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iONE EnergieZentrale — one home energy system</title>
+<meta name="description" content="Heating, cooling, hot water, energy storage and intelligent energy management — one home energy system. Comfortable climate all year round.">
+<meta name="color-scheme" content="light">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="iONE EnergieZentrale">
+<meta property="og:title" content="Comfortable climate all year round.">
+<meta property="og:description" content="Your complete home energy system — intelligently managed as one.">
+<meta property="og:locale" content="en">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="iONE EnergieZentrale">
+<meta name="twitter:description" content="Your complete home energy system — intelligently managed as one.">
+
+<!-- Design-system tokens, then the shared marketing kit, then this page. -->
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/vendor/marketing-kit.css">
+<!-- gtlab.org theme: redefines the tokens, so every component follows -->
+<link rel="stylesheet" href="/tokens/theme-gtlab.css">
+<link rel="stylesheet" href="/ez/energiezentrale.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://gtlab.org/#organization",
+      "name": "G.T. GmbH",
+      "alternateName": "GT GmbH",
+      "url": "https://gtlab.org",
+      "email": "ione@gtmail.ai",
+      "telephone": "+49-30-41737300",
+      "vatID": "DE365568840",
+      "taxID": "29/313/31449",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Klingsorstraße 105 b",
+        "postalCode": "12203",
+        "addressLocality": "Berlin",
+        "addressCountry": "DE"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/company/g-t-gmbh/",
+        "https://gtlab.org",
+        "https://ione.store"
+      ]
+    },
+    {
+      "@type": "Product",
+      "name": "iONE EnergieZentrale",
+      "category": "Home energy system",
+      "brand": { "@type": "Brand", "name": "iONE" },
+      "manufacturer": { "@id": "https://gtlab.org/#organization" },
+      "description": "A single home energy center combining heating, cooling, hot water, a heat pump, thermal storage, a battery, intelligent control, dynamic tariffs, financing and remote monitoring.",
+      "areaServed": "EU"
+    }
+  ]
+}
+</script>
+</head>
+<body class="mk">
+
+<div id="app"></div>
+
+<!-- React 18, self-hosted. No third-party runtime request from this page. -->
+<script src="/vendor/react.production.min.js"></script>
+<script src="/vendor/react-dom.production.min.js"></script>
+<!-- iONE design system: Button, Badge, Card, Stat, Alert, Input, Select, Switch, Tabs -->
+<script src="/vendor/ione-ds.js"></script>
+
+<!-- content first, then the model, then the compiled UI -->
+<script src="/ez/content/en.js"></script>
+<script src="/ez/i18n.js"></script>
+<script src="/ez/model.js"></script>
+<script src="/dist/icons.js"></script>
+<script src="/dist/sections.js"></script>
+<script src="/dist/configurator.js"></script>
+<script src="/dist/app.js"></script>
+<!-- one section, one screen — runs after the page is mounted -->
+<script src="/ez/fit.js"></script>
+</body>
+</html>

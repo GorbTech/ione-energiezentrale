@@ -1,0 +1,55 @@
+/* ============================================================
+   iONE — base reset & element defaults
+   Minimal, opinionated. Sets the page on the cool-slate canvas
+   with IBM Plex Sans body type and Archivo for headings.
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font: var(--text-body);
+  color: var(--text-body);
+  background: var(--surface-page);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  font-family: var(--font-display);
+  color: var(--text-strong);
+  letter-spacing: var(--tracking-tight);
+}
+
+p { margin: 0; }
+
+a {
+  color: var(--text-link);
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease-standard);
+}
+a:hover { color: var(--blue-700); }
+
+img, svg, video { display: block; max-width: 100%; }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+
+::selection { background: var(--ion-mint-200); color: var(--ink-900); }
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--glow-blue);
+  border-radius: var(--radius-sm);
+}
+
+/* Utility: mono kicker label used across the brand */
+.ion-kicker {
+  font: var(--text-kicker);
+  letter-spacing: var(--tracking-kicker);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}

@@ -1,0 +1,104 @@
+/* ============================================================
+   iONE — Color tokens
+   Light, white-first. Cool slate neutrals + steel silver,
+   industrial electric blue as the action color, and the
+   signature iONE mint as the "energy / live" accent.
+   ============================================================ */
+
+:root {
+  /* ---- Brand: iONE mint (the product wordmark glow) ---- */
+  --ion-mint-700: #0E8E72;
+  --ion-mint-600: #14A98A;
+  --ion-mint-500: #1FCBA6;   /* signature mint */
+  --ion-mint-400: #44DCBC;
+  --ion-mint-300: #7FE9D2;
+  --ion-mint-200: #B6F4E6;
+  --ion-mint-100: #DBFAF3;
+  --ion-mint-glow: #AEFFE7;  /* sampled from the lit wordmark */
+
+  /* ---- Action: industrial electric blue ---- */
+  --blue-800: #0A337E;
+  --blue-700: #0E45A3;
+  --blue-600: #1457C7;   /* primary */
+  --blue-500: #2E6FE0;
+  --blue-400: #5B92EE;
+  --blue-300: #9CBDF6;
+  --blue-200: #CBDDFB;
+  --blue-100: #E6EFFD;
+  --blue-50:  #F2F7FE;
+
+  /* ---- Neutrals: cool slate (slightly blue-cast) ---- */
+  --ink-950: #080C11;
+  --ink-900: #0E141B;
+  --ink-800: #18212B;
+  --ink-700: #28333E;
+  --ink-600: #3C4853;
+  --ink-500: #586471;
+  --ink-400: #7A8693;
+  --ink-300: #A2ADB8;
+  --ink-200: #C8D0D7;
+  --ink-150: #DBE1E6;
+  --ink-100: #EAEEF1;
+  --ink-75:  #F1F4F6;
+  --ink-50:  #F7F9FB;
+  --white:   #FFFFFF;
+
+  /* ---- Steel / silver (brushed-metal surfaces) ---- */
+  --steel-light: #E4E8EC;
+  --steel:       #C9CFD5;
+  --steel-mid:   #AEB6BE;
+  --steel-dark:  #8A939C;
+  /* a reusable brushed-aluminium gradient */
+  --steel-brushed: linear-gradient(100deg,#D9DEE3 0%,#EFF2F4 22%,#C5CCD2 48%,#E8EBEE 70%,#CDD3D9 100%); /* @kind color */
+
+  /* ---- Semantic status ---- */
+  --success-600: #0E8E72;
+  --success-500: #16A884;
+  --success-100: #DCF6EE;
+  --warning-600: #B26E08;
+  --warning-500: #D9890F;
+  --warning-100: #FBEFD6;
+  --danger-600:  #C5342F;
+  --danger-500:  #E0463F;
+  --danger-100:  #FBE3E2;
+  --info-600:    var(--blue-600);
+  --info-100:    var(--blue-100);
+
+  /* ============================================================
+     Semantic aliases — reach for these in product/UI code
+     ============================================================ */
+
+  /* Text */
+  --text-strong:   var(--ink-900);
+  --text-body:     var(--ink-700);
+  --text-muted:    var(--ink-500);
+  --text-subtle:   var(--ink-400);
+  --text-inverse:  var(--white);
+  --text-link:     var(--blue-600);
+  --text-brand:    var(--ion-mint-700);
+  --text-on-blue:  var(--white);
+
+  /* Surfaces */
+  --surface-page:     var(--ink-50);
+  --surface-card:     var(--white);
+  --surface-raised:   var(--white);
+  --surface-sunken:   var(--ink-75);
+  --surface-inverse:  var(--ink-900);
+  --surface-tint:     var(--blue-50);
+  --surface-brand:    var(--ion-mint-100);
+
+  /* Borders / dividers */
+  --border-subtle:  var(--ink-100);
+  --border-default: var(--ink-150);
+  --border-strong:  var(--ink-200);
+  --border-focus:   var(--blue-500);
+  --border-brand:   var(--ion-mint-500);
+
+  /* Interactive */
+  --action-primary:        var(--blue-600);
+  --action-primary-hover:  var(--blue-700);
+  --action-primary-press:  var(--blue-800);
+  --action-accent:         var(--ion-mint-500);
+  --action-accent-hover:   var(--ion-mint-600);
+  --focus-ring:            color-mix(in srgb, var(--blue-500) 40%, transparent);
+}

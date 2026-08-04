@@ -1,0 +1,29 @@
+/* ============================================================
+   iONE — Elevation & motion
+   Crisp, technical shadows (cool-cast, low spread). Subtle.
+   Motion is precise and quick — no bounce; engineered easing.
+   ============================================================ */
+
+:root {
+  /* Shadows — cool slate cast, tight */
+  --shadow-xs:  0 1px 2px rgba(16,28,40,0.06);
+  --shadow-sm:  0 1px 2px rgba(16,28,40,0.06), 0 2px 6px rgba(16,28,40,0.05);
+  --shadow-md:  0 2px 4px rgba(16,28,40,0.06), 0 8px 20px rgba(16,28,40,0.08);
+  --shadow-lg:  0 4px 8px rgba(16,28,40,0.06), 0 20px 40px rgba(16,28,40,0.10);
+  --shadow-xl:  0 8px 16px rgba(16,28,40,0.08), 0 32px 64px rgba(16,28,40,0.14);
+
+  /* Hairline ring (cards, inputs) layered over shadow */
+  --ring-hairline: 0 0 0 1px rgba(16,28,40,0.06);
+
+  /* Mint focus / energy glow */
+  --glow-mint: 0 0 0 1px var(--ion-mint-400), 0 0 24px rgba(31,203,166,0.35);
+  --glow-blue: 0 0 0 3px var(--focus-ring);
+
+  /* Motion */
+  --ease-standard: cubic-bezier(0.2, 0, 0.1, 1);  /* @kind other */
+  --ease-out:      cubic-bezier(0.16, 1, 0.3, 1);  /* @kind other */
+  --ease-in:       cubic-bezier(0.4, 0, 1, 1);  /* @kind other */
+  --dur-fast:   120ms;  /* @kind other */
+  --dur-base:   200ms;  /* @kind other */
+  --dur-slow:   360ms;  /* @kind other */
+}

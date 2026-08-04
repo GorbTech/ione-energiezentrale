@@ -1,0 +1,20 @@
+{
+  "_comment": "Type-checking only — nothing is emitted. Covers the browser code: the model, its types, the content tree and the UI. The two Node scripts (build.js, serve.js) are excluded; they need @types/node, and this project deliberately has no node_modules. Run: npx -p typescript@5.6 tsc --noEmit",
+  "compilerOptions": {
+    "target": "ES2020",
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "module": "CommonJS",
+    "moduleResolution": "node",
+    "allowJs": true,
+    "checkJs": true,
+    "jsx": "react",
+    "noEmit": true,
+    "skipLibCheck": true,
+    "strict": false,
+    "noImplicitAny": false,
+    "noUnusedLocals": true,
+    "forceConsistentCasingInFileNames": true
+  },
+  "include": ["ez/**/*.js", "ez/**/*.jsx", "ez/**/*.d.ts"],
+  "exclude": ["dist", "vendor", "node_modules"]
+}
