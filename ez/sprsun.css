@@ -1,0 +1,281 @@
+/* SPRSUN review — OEM ecosystem. Uses existing iONE design tokens only. */
+
+.ez-oem__head {
+  max-width: 76ch;
+}
+
+.ez-oem__statement {
+  display: grid;
+  grid-template-columns: minmax(9rem, 0.34fr) minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+  margin-bottom: var(--space-7);
+  padding: var(--space-6);
+  background: var(--ink-950);
+  color: var(--text-inverse);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+}
+
+.ez-oem__statement-label {
+  font-family: var(--font-display);
+  font-size: 0.6875rem;
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tracking-kicker);
+  text-transform: uppercase;
+  color: var(--ion-mint-300);
+}
+
+.ez-oem__statement p {
+  margin: 0;
+  max-width: 45ch;
+  font: var(--text-h3);
+  letter-spacing: var(--tracking-tight);
+  color: var(--text-inverse);
+}
+
+.ez-oem__chain {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: stretch;
+}
+
+.ez-oem__role {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 20rem;
+  padding: var(--space-5);
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+}
+
+.ez-oem__role--oem {
+  border-color: var(--ink-900);
+  box-shadow: inset 0 0 0 1px var(--ink-900), var(--shadow-sm);
+}
+
+.ez-oem__role--ione {
+  background: var(--ink-900);
+  border-color: var(--ink-900);
+}
+
+.ez-oem__role-index {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  color: var(--text-subtle);
+}
+
+.ez-oem__role--ione .ez-oem__role-index,
+.ez-oem__role--ione p,
+.ez-oem__role--ione li {
+  color: var(--ink-300);
+}
+
+.ez-oem__role-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-bottom: var(--space-5);
+  color: var(--ink-900);
+  background: var(--ink-75);
+  border-radius: var(--radius-md);
+}
+
+.ez-oem__role--ione .ez-oem__role-icon {
+  color: var(--ink-950);
+  background: var(--ion-mint-300);
+}
+
+.ez-oem__role h3 {
+  margin: 0 0 var(--space-3);
+  font: var(--text-h3);
+  color: var(--text-strong);
+}
+
+.ez-oem__role--ione h3 {
+  color: var(--white);
+}
+
+.ez-oem__role p {
+  margin: 0 0 var(--space-4);
+  min-height: 3.5em;
+  font: var(--text-body-sm);
+  color: var(--text-muted);
+}
+
+.ez-oem__role ul {
+  list-style: none;
+  display: grid;
+  gap: var(--space-2);
+  margin: auto 0 0;
+  padding: var(--space-4) 0 0;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.ez-oem__role li {
+  font: var(--text-body-sm);
+  color: var(--ink-700);
+}
+
+.ez-oem__arrow {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  color: var(--ink-400);
+}
+
+.ez-oem__exchange {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: stretch;
+  margin-top: var(--space-7);
+}
+
+.ez-oem__exchange-col {
+  padding: var(--space-6);
+  border-radius: var(--radius-xl);
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+}
+
+.ez-oem__exchange-col--ione {
+  background: var(--surface-sunken);
+}
+
+.ez-oem__exchange-col h3,
+.ez-oem__requirements h3 {
+  margin: var(--space-3) 0 var(--space-5);
+  font: var(--text-h2);
+  letter-spacing: var(--tracking-display);
+}
+
+.ez-oem__exchange-col ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+}
+
+.ez-oem__exchange-col li {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  font: var(--text-body);
+  color: var(--ink-800);
+}
+
+.ez-oem__exchange-col li svg {
+  flex: 0 0 auto;
+  margin-top: 0.15em;
+}
+
+.ez-oem__exchange-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ez-oem__exchange-divider span {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--radius-pill);
+  background: var(--ink-900);
+  color: var(--white);
+  font: var(--text-h3);
+}
+
+.ez-oem__requirements {
+  display: grid;
+  grid-template-columns: minmax(14rem, 0.55fr) minmax(0, 1fr);
+  gap: var(--space-7);
+  align-items: start;
+  margin-top: var(--space-7);
+  padding: var(--space-6);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xl);
+  background: var(--surface-page);
+}
+
+.ez-oem__requirements ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3) var(--space-5);
+  margin: 0;
+  padding: 0;
+}
+
+.ez-oem__requirements li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font: var(--text-body);
+  color: var(--ink-800);
+}
+
+.ez-oem__requirement-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  flex: 0 0 auto;
+  border-radius: var(--radius-pill);
+  background: var(--ion-mint-500);
+  box-shadow: var(--ion-mint-glow);
+}
+
+.ez-oem__notes {
+  margin-top: var(--space-6);
+}
+
+@media (max-width: 1100px) {
+  .ez-oem__chain {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ez-oem__arrow {
+    display: none;
+  }
+
+  .ez-oem__role {
+    min-height: 17rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .ez-oem__statement,
+  .ez-oem__exchange,
+  .ez-oem__requirements {
+    grid-template-columns: 1fr;
+  }
+
+  .ez-oem__chain {
+    grid-template-columns: 1fr;
+  }
+
+  .ez-oem__role {
+    min-height: auto;
+  }
+
+  .ez-oem__exchange-divider {
+    margin-block: calc(-1 * var(--space-2));
+  }
+
+  .ez-oem__exchange-col ul,
+  .ez-oem__requirements ul {
+    grid-template-columns: 1fr;
+  }
+}
