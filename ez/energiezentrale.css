@@ -144,6 +144,29 @@ body {
   color: var(--ink-900);
 }
 
+/* Two letters, quiet until needed — the language is not the point of the page. */
+.ez-lang {
+  display: inline-flex;
+  gap: var(--space-2);
+  margin-right: var(--space-4);
+}
+.ez-lang a {
+  font-family: var(--font-display);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  /* ink-400 on white is 3.4:1 — under AA for text this size. */
+  color: var(--ink-500);
+  padding: 2px 0;
+}
+.ez-lang a:hover {
+  color: var(--ink-900);
+}
+.ez-lang a.is-current {
+  color: var(--ink-900);
+  border-bottom: 1.5px solid var(--ink-900);
+}
+
 .ez-burger {
   display: none;
   width: 40px;
@@ -1727,7 +1750,30 @@ body {
   .ez-nav {
     display: none;
   }
-  .ez-burger {
+  /* Two letters, quiet until needed — the language is not the point of the page. */
+.ez-lang {
+  display: inline-flex;
+  gap: var(--space-2);
+  margin-right: var(--space-4);
+}
+.ez-lang a {
+  font-family: var(--font-display);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  /* ink-400 on white is 3.4:1 — under AA for text this size. */
+  color: var(--ink-500);
+  padding: 2px 0;
+}
+.ez-lang a:hover {
+  color: var(--ink-900);
+}
+.ez-lang a.is-current {
+  color: var(--ink-900);
+  border-bottom: 1.5px solid var(--ink-900);
+}
+
+.ez-burger {
     display: flex;
   }
   .ez-compare {

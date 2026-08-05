@@ -1,6 +1,11 @@
 # Build output — serve.js runs build() on boot, so a clone rebuilds itself.
 /dist/
 
+# Country IP blocks for the language redirect, refreshed with the two curl
+# commands in geo.js. Regenerable, and they change every few weeks.
+/data/de-ipv4.zone
+/data/de-ipv6.zone
+
 # Runtime caches. solar-cache.json is PVGIS answers keyed by postcode:
 # regenerable, and it grows with every visitor.
 /data/

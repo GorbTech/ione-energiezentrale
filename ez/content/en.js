@@ -28,6 +28,7 @@ window.EZ_CONTENT_EN = {
 
   nav: {
     label: 'Main navigation',
+    languageLabel: 'Language',
     links: [
       { href: '#system', label: 'System' },
       { href: '#how-it-works', label: 'How it works' },

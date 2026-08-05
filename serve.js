@@ -13,6 +13,7 @@ const fs = require('fs');
 const path = require('path');
 const build = require('./build.js');
 const decisionEngine = require('./api/decide.js');
+const geo = require('./geo.js');
 
 const ROOT = __dirname;
 const PORT = Number(process.env.PORT) || 8107;
@@ -342,8 +343,64 @@ function readBody(req) {
   });
 }
 
+/* ---- language by country ------------------------------------------------
+   A visitor dialling from Germany lands on the German page. Three things this
+   deliberately does not do:
+
+   - it never touches anything but the bare root, so /de and every other URL
+     stay directly reachable, which is what hreflang requires to mean anything;
+   - it never redirects a crawler, because GPTBot, OAI-SearchBot and Googlebot
+     all dial from data centres outside Germany, and a redirect would hide the
+     German page from exactly the searches it was written for;
+   - it never overrides a stated choice: `?lang=` sets a cookie, and the cookie
+     wins from then on.
+
+   302, not 301: which language a country prefers is a decision we may revisit,
+   and a permanent redirect is cached by browsers for a long time. */
+
+const CRAWLER = /bot|crawler|spider|slurp|GPTBot|ChatGPT|OAI-SearchBot|ClaudeBot|anthropic|PerplexityBot|Applebot|Bytespider|facebookexternalhit|WhatsApp|Twitterbot|LinkedInBot|TelegramBot|DuckAssist|YouBot|SemrushBot|AhrefsBot|Google-InspectionTool|Lighthouse|HeadlessChrome/i;
+
+const COUNTRY_LANGUAGE = { de: 'de' };
+
+function readCookie(req, name) {
+  const header = req.headers.cookie;
+  if (!header) return null;
+  const found = header.split(';').map((part) => part.trim()).find((part) => part.indexOf(name + '=') === 0);
+  return found ? decodeURIComponent(found.slice(name.length + 1)) : null;
+}
+
+/** The language to send the visitor to, or null to leave them where they are. */
+function languageRedirect(req, urlPath, params) {
+  if (urlPath !== '/' && urlPath !== '/index.html') return null;
+  if (params.has('lang')) return null;
+  if (readCookie(req, 'ez_lang')) return null;
+  if (CRAWLER.test(req.headers['user-agent'] || '')) return null;
+
+  const code = geo.country(geo.clientIp(req));
+  const language = code && COUNTRY_LANGUAGE[code];
+  return language && language !== 'en' ? '/' + language + '/' : null;
+}
+
 const server = http.createServer((req, res) => {
   const urlPath = decodeURIComponent(req.url.split('?')[0]);
+
+  if (req.method === 'GET' || req.method === 'HEAD') {
+    const params = new URL(req.url, 'http://localhost').searchParams;
+
+    /* A stated choice outlives the guess. */
+    const chosen = params.get('lang');
+    const target = languageRedirect(req, urlPath, params);
+    if (target) {
+      res.writeHead(302, { Location: target, Vary: 'User-Agent' });
+      return res.end();
+    }
+    if (chosen) {
+      res.setHeader(
+        'Set-Cookie',
+        'ez_lang=' + encodeURIComponent(chosen.slice(0, 5)) + '; Path=/; Max-Age=31536000; SameSite=Lax'
+      );
+    }
+  }
 
   /* ---- Decision Engine ------------------------------------------------
      `decide`, not `system`: an apartment, a commercial building, a heat

@@ -51,6 +51,27 @@ function EZHeader({ t, onConfigure }) {
         </nav>
 
         <div className="mk-header__cta">
+          {/* Without this a visitor sent to German by their address has no way
+              back: `?lang=` is what states a choice, and the server remembers
+              it from then on. */}
+          <nav className="ez-lang" aria-label={t.nav.languageLabel}>
+            {window.EZI18n.available.map((code) => {
+              const tree = window.EZI18n.content(code);
+              const here = (document.documentElement.lang || 'en') === code;
+              return (
+                <a
+                  key={code}
+                  href={(code === 'en' ? '/' : '/' + code + '/') + '?lang=' + code}
+                  hrefLang={code}
+                  className={here ? 'is-current' : ''}
+                  aria-current={here ? 'true' : undefined}
+                  title={tree.meta.localeName}
+                >
+                  {code.toUpperCase()}
+                </a>
+              );
+            })}
+          </nav>
           <Button
             variant="primary"
             size="sm"
