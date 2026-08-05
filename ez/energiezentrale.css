@@ -59,9 +59,33 @@ body {
   max-width: 46ch;
 }
 
-/* Section heads: grey caps label, poster title. */
+/* Section heads: grey caps label, poster title.
+   The kit caps the whole head at 640 px, which puts every title on two lines.
+   The title gets room to hold one line; the paragraph keeps the 640 px
+   measure, because a 900 px line of body copy is hard to read. */
+.mk-section__head {
+  max-width: 920px;
+}
 .mk-section__head h2 {
   letter-spacing: var(--tracking-display);
+}
+/* The paragraph is not held to a narrower measure than the title: forcing an
+   extra line break where the column has room reads as a mistake. */
+.ez-configurator .mk-section__head {
+  /* The full column, and a container so the lead can be sized against it. */
+  max-width: none;
+  container-type: inline-size;
+}
+.ez-configurator .mk-section__head h2 {
+  text-transform: uppercase;
+}
+/* One line. The size is a fraction of the column, so it keeps holding one line
+   at every window width rather than fitting at one and breaking at the next. */
+@container (min-width: 950px) {
+  .ez-configurator .mk-section__head p {
+    font-size: 1.18cqi;
+    white-space: nowrap;
+  }
 }
 
 /* ---------- 1. header ------------------------------------------------- */
@@ -196,9 +220,14 @@ body {
 }
 
 .ez-hero__title {
+  /* Capitals are a styling decision, so they live here: the copy stays in
+     ordinary sentence case and a translation can drop this one rule. */
+  text-transform: uppercase;
   font: var(--text-display-2xl);
-  /* sized so "Your comfort temperature." holds one line in the reading column */
-  font-size: clamp(2.125rem, 3.4vw, 3.5rem);
+  /* Held one step under the poster line above it. All three stops are the
+     original values less 10 %, so the line shrinks the same amount at every
+     window width instead of only at one of them. */
+  font-size: clamp(1.9125rem, 3.06vw, 3.15rem);
   letter-spacing: var(--tracking-display);
   color: var(--text-strong);
   margin: var(--space-5) 0 var(--space-5);
@@ -209,28 +238,43 @@ body {
   display: inline;
 }
 .ez-hero__lead {
+  text-transform: uppercase;
   font: var(--text-lead);
-  color: var(--ink-600);
-}
-.ez-hero__lead strong {
-  font-weight: 700;
-  color: var(--ink-900);
-  /* The emphasised phrase is one thing; it wraps as one thing. */
-  white-space: nowrap;
-}
-.ez-hero__support {
-  font: var(--text-body-lg);
+  /* Capitals read heavier than lower case at the same size and tracking, so
+     the line is opened up and set one step back in weight of colour. */
+  letter-spacing: 0.04em;
   color: var(--ink-500);
-  margin-top: var(--space-4);
+}
+/* The column is the yardstick, so the line can be sized against it. */
+.ez-hero__col {
+  container-type: inline-size;
+}
+/* One line, never wider than the heading above it. The size is a fraction of
+   the column rather than a fixed value, so the line keeps filling the same
+   share of it at every window width instead of fitting at one and breaking at
+   the next. 1.52 cqi is the measured fit (the string needs 1286 px at 20 px in
+   a 1258 px column) with a little under 3 % held back. Below a 900 px column
+   the size it would ask for is too small to read, so the line wraps instead. */
+@container (min-width: 950px) {
+  .ez-hero__lead {
+    font-size: 1.18cqi;
+    white-space: nowrap;
+  }
+}
+/* Narrower than that the line has to wrap, and the block is held to a share of
+   the column so the wrapped lines stay inside the heading too. */
+@container (max-width: 949px) {
+  .ez-hero__lead {
+    max-width: 78cqi;
+  }
 }
 
 /* ---------- hero diagram ---------------------------------------------- */
 .ez-hero__visual {
+  /* No frame: the schematic sits on the page, not inside a card. The hairline
+     ring and its padding are gone with it. */
   margin: 0;
-  padding: var(--space-6);
-  background: var(--white);
-  border-radius: var(--radius-xl);
-  box-shadow: var(--ring-hairline), var(--shadow-sm);
+  padding: 0;
 }
 .ez-dg {
   width: 100%;
@@ -628,7 +672,9 @@ body {
   font: var(--text-body);
   color: var(--text-muted);
   margin-bottom: var(--space-5);
-  max-width: 48ch;
+  /* 48ch broke a 74-character hint onto a second line while the card had room
+     to spare. Still bounded, but at the top of the readable measure. */
+  max-width: 76ch;
 }
 .ez-dimensions {
   display: grid;
@@ -837,6 +883,11 @@ body {
 .ez-conf__panel {
   position: sticky;
   top: 88px;
+}
+.ez-conf__panel-empty {
+  font: var(--text-body);
+  color: var(--text-subtle);
+  padding-block: var(--space-6);
 }
 .ez-conf__panel-hint {
   font: var(--text-body-sm);
@@ -1416,45 +1467,7 @@ body {
 
 /* ---------- 11. data ------------------------------------------------------ */
 
-/* ---------- 13. final CTA -------------------------------------------------- */
-.ez-finalsection {
-  padding-bottom: clamp(3rem, 7vw, 5rem);
-}
-.ez-final {
-  background: var(--ink-900);
-  border-radius: var(--radius-2xl);
-}
-.ez-final .mk-cta__inner {
-  max-width: min(900px, 100%);
-}
-.ez-final h2 {
-  font: var(--text-display-lg);
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
-  letter-spacing: var(--tracking-display);
-}
-.ez-final .mk-cta__glow {
-  background: radial-gradient(closest-side, rgba(34, 211, 238, 0.12), transparent);
-}
-.ez-final__line {
-  display: block;
-}
-.ez-final__note {
-  font: var(--text-body);
-  color: var(--ink-300);
-  margin-top: var(--space-5);
-  max-width: 46ch;
-}
-/* the accent button on the dark band is white */
-.ez-final .ione-btn--accent {
-  background: var(--white);
-  color: var(--ink-900);
-}
-.ez-final .ione-btn--accent:hover {
-  background: var(--ink-100);
-  color: var(--ink-900);
-}
-
-/* ---------- 14. footer ------------------------------------------------------ */
+/* ---------- 13. footer ------------------------------------------------------ */
 /* gtlab.org keeps the page white to the very bottom. */
 .mk-footer {
   background: var(--white);
@@ -1465,7 +1478,17 @@ body {
 .mk-footer__grid {
   border-bottom: 1px solid var(--border-subtle);
 }
-.mk-footer h4 {
+/* The kit styles .mk-footer h4; the markup uses h3 for heading order, so the
+   same treatment is restated here rather than edited in vendor CSS. */
+.mk-footer h3 {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-400);
+  margin-bottom: var(--space-4);
+}
+.mk-footer h3 {
   font-family: var(--font-display);
   font-size: 0.625rem;
   font-weight: 700;
@@ -1592,6 +1615,13 @@ body {
   html[data-ez-fit] {
     scroll-snap-type: y proximity;
   }
+  /* The footer sits outside the sections and had no snap point of its own, so
+     the bottom of the document was not a resting place: scrolling to it pulled
+     the page back to the last section start and the footer went out of view.
+     Aligned to the end, so the document end is where the scroll comes to rest. */
+  html[data-ez-fit] .mk-footer {
+    scroll-snap-align: end;
+  }
   [data-ez-fit] .ez-page > section {
     /* Fixed, not min-height: the section must stay one screen tall so the
        content overflows it and fit.js can measure how much to scale. */
@@ -1606,6 +1636,12 @@ body {
     scroll-margin-top: var(--ez-header, 69px);
   }
   [data-ez-fit] .ez-page > section > * {
+    /* A grid item with `margin-inline: auto` does not stretch — it shrinks to
+       its content. The wrap needs an explicit width or every section ends up
+       a different column width while all of them stay centred, which reads as
+       inconsistent alignment. max-width still caps it and the auto margins
+       still centre it. */
+    width: 100%;
     transform: scale(var(--ez-fit, 1));
     transform-origin: center center;
   }
@@ -1631,8 +1667,8 @@ body {
      ceiling is on the width, derived from the drawing's own proportions —
      capping the height alone would letterbox them inside a full-width frame. */
   [data-ez-fit] .ez-hero__visual {
-    /* 600 : 394 is the schematic's viewBox; 3rem is the frame's own padding. */
-    max-width: calc(40svh * 600 / 394 + 3rem);
+    /* 600 : 394 is the schematic's viewBox. No padding to add any more. */
+    max-width: calc(40svh * 600 / 394);
     margin-inline: auto;
   }
   [data-ez-fit] .ez-system__figure {

@@ -173,7 +173,6 @@ function EZPage() {
         {/* The illustrative case stands directly in front of the tool that
             computes the same thing from real answers. */}
         <S.EZEconomics t={t} euro={euro} catalog={catalog} />
-        <S.EZFinalCta t={t} onConfigure={toConfigurator} />
         <ConfiguratorSection t={t} euro={euro} catalog={catalog} />
       </main>
       <S.EZFooter t={t} />

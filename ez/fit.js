@@ -46,6 +46,15 @@
       return;
     }
 
+    /* A form is never scaled. People type into it, and a 63 % input is a
+       worse answer than a section that scrolls at full size. */
+    if (section.hasAttribute('data-ez-nofit')) {
+      section.setAttribute('data-ez-scroll', '');
+      section.removeAttribute('data-ez-short');
+      section.style.removeProperty('--ez-fit');
+      return;
+    }
+
     /* Room is derived from the window, never from the section's own height:
        a section that has fallen back to scrolling is as tall as its content,
        and measuring that would flip it back on the next pass. */

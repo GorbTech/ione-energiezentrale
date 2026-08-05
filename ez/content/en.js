@@ -43,12 +43,10 @@ window.EZ_CONTENT_EN = {
   hero: {
     kicker: 'Home energy center',
     titleLines: ['Comfortable climate', 'all year round.'],
+    /* Set in capitals by the stylesheet, not here, so a translation can opt
+       out and a screen reader still gets ordinary words. */
     lead:
-      'Heating, cooling, hot water, energy storage and intelligent energy management — one home energy system.',
-    /* Rendered in bold inside `lead`. Must appear verbatim in it; if it does
-       not, the lead simply renders unemphasised. */
-    leadEmphasis: 'one home energy system',
-    support: 'One system. One monthly energy budget. No technical complexity.',
+      'Heating, cooling, hot water, energy storage, intelligent energy management and payment optimization.',
     diagram: {
       caption: 'Energy flow, coordinated by one controller',
       /* Room set-points are what the system actually holds: warm where you
@@ -289,8 +287,12 @@ window.EZ_CONTENT_EN = {
   /* ---- 5. Configurator ------------------------------------------------ */
   configurator: {
     kicker: 'Configure',
-    title: 'See the system and the price before speaking to anyone.',
-    lead: 'No hidden quotation process. No forced phone call. First, receive a useful result.',
+    /* A section name, not an address to the reader: the three things it
+       produces. Set in capitals by the stylesheet, as in the hero. */
+    title: 'Equipment · Cost · Payment',
+    /* Stated as what happens, not as a list of what does not. */
+    lead:
+      'Thirteen questions. The model sizes the system, prices it from the catalogue and turns it into a monthly figure. Contact details come last, and only to keep the result.',
     stepLabel: 'Step',
     of: 'of',
     back: 'Back',
@@ -302,13 +304,14 @@ window.EZ_CONTENT_EN = {
     clear: 'Clear',
     notAnswered: 'not answered',
     panelTitle: 'Preliminary configuration',
-    panelHint: 'Updates as you answer. Nothing is sent anywhere.',
+    panelHint: 'Updates as you answer.',
+    panelEmpty: 'The configuration appears here from the first answer.',
     estimateTag: 'Estimate',
     steps: [
       {
         id: 'postcode',
         short: 'Postcode',
-        question: 'Where is the property?',
+        question: 'LOCATION',
         help: 'The postcode sets the climate assumptions. Nothing else is derived from it.',
         placeholder: 'e.g. 10999',
         inputLabel: 'Postcode',
@@ -720,14 +723,7 @@ window.EZ_CONTENT_EN = {
     evaluation: 'Selected technology relationships are currently under evaluation.',
   },
 
-  /* ---- 9. Final CTA ---------------------------------------------------------- */
-  finalCta: {
-    titleLines: ['Your home already has an energy budget.', 'Make it work better.'],
-    cta: 'Configure my home',
-    note: 'Receive a preliminary system and monthly estimate before sharing your contact details.',
-  },
-
-  /* ---- 10. Footer -------------------------------------------------------------- */
+  /* ---- 9. Footer -------------------------------------------------------------- */
   footer: {
     tagline: 'Independent European home-energy platform.',
     domain: 'iONE.energy',

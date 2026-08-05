@@ -403,6 +403,11 @@ function EZConfigurator({ t, euro, catalog }) {
      side, so the browser never talks to PVGIS itself. */
   const [solar, setSolar] = React.useState(null);
   const [input, setInput] = React.useState(window.EZModel.DEFAULT_INPUT);
+  /* DEFAULT_INPUT is a whole house, so the model returns a whole system and a
+     monthly figure from the first paint — a number nobody asked for, identical
+     on every reload, which reads as a stale result. The panel waits for a real
+     answer instead. */
+  const [answered, setAnswered] = React.useState(false);
   /* A step can depend on an earlier answer — the panel count only exists once
      the household says PV is planned. */
   const steps = conf.steps.filter((step) =>
@@ -477,7 +482,10 @@ function EZConfigurator({ t, euro, catalog }) {
   const current = steps[stepIndex];
   const kind = STEP_KIND[current.id];
 
-  const set = (id, value) => setInput((prev) => Object.assign({}, prev, { [id]: value }));
+  const set = (id, value) => {
+    setAnswered(true);
+    setInput((prev) => Object.assign({}, prev, { [id]: value }));
+  };
 
   const move = (delta) => {
     const next = stepIndex + delta;
@@ -606,7 +614,7 @@ function EZConfigurator({ t, euro, catalog }) {
   };
 
   return (
-    <section className="mk-section mk-section--tint ez-configurator" id="configure" aria-labelledby="ez-conf-title">
+    <section className="mk-section mk-section--tint ez-configurator" data-ez-nofit id="configure" aria-labelledby="ez-conf-title">
       <div className="mk-wrap mk-wrap--wide">
         <div className="mk-section__head" data-reveal>
           <span className="mk-kicker">{conf.kicker}</span>
@@ -710,7 +718,11 @@ function EZConfigurator({ t, euro, catalog }) {
               and a complementary landmark nested inside <main> is an error. */}
           <div className="ez-conf__panel" role="region" aria-label={conf.panelTitle}>
             <p className="ez-conf__panel-hint">{conf.panelHint}</p>
-            <EZResultPanel t={t} estimate={estimate} euro={euro} />
+            {answered ? (
+              <EZResultPanel t={t} estimate={estimate} euro={euro} />
+            ) : (
+              <p className="ez-conf__panel-empty">{conf.panelEmpty}</p>
+            )}
           </div>
         </div>
       </div>

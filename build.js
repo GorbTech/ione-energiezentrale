@@ -41,14 +41,31 @@ function build() {
     return { entry: entry, bytes: Buffer.byteLength(code) };
   });
 
-  return built;
+  /* Agent-readable output from the same content tree: the static rendering
+     inside #app, llms.txt, robots.txt, sitemap.xml and the OpenAPI
+     description. Generated, never hand-written twice. */
+  let agent = null;
+  try {
+    const prerender = require('./prerender.js');
+    const { FIELDS } = require('./api/decide.js');
+    agent = prerender.generate(FIELDS);
+  } catch (err) {
+    console.error('[prerender] ' + err.message);
+  }
+
+  return { bundles: built, agent: agent };
 }
 
 module.exports = build;
 
 if (require.main === module) {
-  const built = build();
-  built.forEach((file) => {
+  const out = build();
+  out.bundles.forEach((file) => {
     console.log('built ' + file.entry.padEnd(20) + (file.bytes / 1024).toFixed(1) + ' kB');
   });
+  if (out.agent) {
+    console.log('static copy  ' + out.agent.staticChars + ' chars inside #app');
+    console.log('generated    ' + out.agent.files.join(', '));
+    console.log('site url     ' + out.agent.siteUrl);
+  }
 }

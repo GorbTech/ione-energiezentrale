@@ -12,6 +12,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const build = require('./build.js');
+const decisionEngine = require('./api/decide.js');
 
 const ROOT = __dirname;
 const PORT = Number(process.env.PORT) || 8107;
@@ -139,6 +140,11 @@ function pvgisYield(lat, lon, slope, aspect) {
 function surfaceYield(postcode, place, slope, aspect) {
   const key = Number.isFinite(slope) ? postcode + '|' + slope + '|' + aspect : postcode;
   if (solarCache[key]) return Promise.resolve(solarCache[key]);
+  /* Nothing was geocoded, so there is nothing to ask PVGIS about. A rejected
+     promise, not a thrown TypeError: the caller is asynchronous. */
+  if (!place || !Number.isFinite(place.lat)) {
+    return Promise.reject(new Error('no_location'));
+  }
   return pvgisYield(place.lat, place.lon, slope, aspect).then((solar) => {
     const record = Object.assign({ aspect: Number.isFinite(slope) ? aspect : null }, solar);
     solarCache[key] = record;
@@ -226,9 +232,18 @@ const MIME = {
   '.woff': 'font/woff',
 };
 
-function sendJson(res, code, body) {
-  res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8' });
-  res.end(JSON.stringify(body));
+function sendJson(res, code, body, extra) {
+  const headers = Object.assign(
+    {
+      'Content-Type': 'application/json; charset=utf-8',
+      /* The engine is a public read surface: an agent running in someone
+         else's page must be able to call it. */
+      'Access-Control-Allow-Origin': '*',
+    },
+    extra || {}
+  );
+  res.writeHead(code, headers);
+  res.end(JSON.stringify(body, null, 2));
 }
 
 /* POST /api/lead — a saved configuration or an installer enquiry.
@@ -272,8 +287,103 @@ function handleLead(req, res) {
   });
 }
 
+/* What the Decision Engine needs but cannot fetch itself. */
+const engineDeps = {
+  catalog: function () {
+    const fresh = Date.now() - catalogCache.at < CATALOG_TTL_MS && catalogCache.body;
+    return (fresh ? Promise.resolve(catalogCache.body) : loadCatalog())
+      .then((body) => ({ body: body, retrievedAt: new Date(catalogCache.at).toISOString() }))
+      .catch(() => null);
+  },
+  /* A design without a postcode gets the model's own yield constant rather
+     than a wrong location: better assumed and declared than precise and made
+     up. Reported as `assumed` in provenance either way. */
+  solar: function (input) {
+    if (!input.postcode) return Promise.resolve(null);
+    /* Wrapped, so that a synchronous throw anywhere in the chain becomes a
+       missing yield rather than a dead request: a design without measured
+       solar data is still a design, and says so in `sources`. */
+    return Promise.resolve()
+      .then(() => geocode(input.postcode))
+      .then((place) => surfaceYield(input.postcode, place, EZ_SLOPE(input), EZ_ASPECTS(input)[0]))
+      .then((solar) => (solar && solar.place ? solar : Object.assign({}, solar)))
+      .catch(() => null);
+  },
+};
+
+function EZ_SLOPE(input) {
+  const degrees = decisionEngine.EZModel.ROOF_PITCH_DEG;
+  return input.roofPitch && degrees ? degrees[input.roofPitch] : undefined;
+}
+function EZ_ASPECTS(input) {
+  const degrees = decisionEngine.EZModel.ROOF_ASPECT_DEG;
+  return [input.roofAspect && degrees ? degrees[input.roofAspect] : 0];
+}
+
+/** Read a JSON body, bounded. */
+function readBody(req) {
+  return new Promise((resolve, reject) => {
+    let body = '';
+    req.on('data', (chunk) => {
+      body += chunk;
+      if (body.length > 65536) {
+        req.destroy();
+        reject(new Error('too_large'));
+      }
+    });
+    req.on('end', () => {
+      if (!body) return resolve({});
+      try {
+        resolve(JSON.parse(body));
+      } catch {
+        reject(new Error('bad_json'));
+      }
+    });
+  });
+}
+
 const server = http.createServer((req, res) => {
   const urlPath = decodeURIComponent(req.url.split('?')[0]);
+
+  /* ---- Decision Engine ------------------------------------------------
+     `decide`, not `system`: an apartment, a commercial building, a heat
+     network or a vehicle is the same question asked of a different building,
+     and the verb survives that where the noun would not.
+
+     Two doors on one logic. POST is canonical; GET exists so a result has an
+     address — an answer an agent gives its user carries a link, and a link
+     is a GET. */
+  if (urlPath === '/v1/decide') {
+    if (req.method === 'OPTIONS') {
+      res.writeHead(204, {
+        'Access-Control-Allow-Origin': '*',
+        'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+        'Access-Control-Allow-Headers': 'Content-Type',
+        'Access-Control-Max-Age': '86400',
+      });
+      return res.end();
+    }
+    const answer = (source) =>
+      decisionEngine
+        .handle(source, engineDeps)
+        .then((out) => sendJson(res, out.code, out.body))
+        .catch(() => sendJson(res, 500, { error: 'engine_failed' }));
+
+    if (req.method === 'GET') {
+      const params = new URL(req.url, 'http://localhost').searchParams;
+      const source = {};
+      params.forEach((value, key) => (source[key] = value));
+      return answer(source);
+    }
+    if (req.method === 'POST') {
+      return readBody(req)
+        .then(answer)
+        .catch((err) =>
+          sendJson(res, err.message === 'too_large' ? 413 : 400, { error: err.message })
+        );
+    }
+    return sendJson(res, 405, { error: 'method_not_allowed', allowed: ['GET', 'POST'] });
+  }
 
   if (req.method === 'POST' && urlPath === '/api/lead') return handleLead(req, res);
 

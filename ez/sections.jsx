@@ -196,19 +196,6 @@ function EZFlowDiagram({ t }) {
   );
 }
 
-/** Renders `text` with `phrase` in bold. Falls back to plain text. */
-function EZEmphasis({ text, phrase }) {
-  const at = phrase ? text.indexOf(phrase) : -1;
-  if (at < 0) return <React.Fragment>{text}</React.Fragment>;
-  return (
-    <React.Fragment>
-      {text.slice(0, at)}
-      <strong>{phrase}</strong>
-      {text.slice(at + phrase.length)}
-    </React.Fragment>
-  );
-}
-
 function EZHero({ t }) {
   return (
     <section className="ez-hero" id="top">
@@ -223,11 +210,7 @@ function EZHero({ t }) {
               </span>
             ))}
           </h1>
-          <p className="ez-hero__lead">
-            <EZEmphasis text={t.hero.lead} phrase={t.hero.leadEmphasis} />
-          </p>
-          <p className="ez-hero__support">{t.hero.support}</p>
-
+          <p className="ez-hero__lead">{t.hero.lead}</p>
         </div>
 
         <EZFlowDiagram t={t} />
@@ -587,38 +570,7 @@ function EZTechnology({ t }) {
 }
 
 /* ---------------------------------------------------------------
-   8. Final CTA
-   --------------------------------------------------------------- */
-function EZFinalCta({ t, onConfigure }) {
-  const c = t.finalCta;
-  return (
-    <section className="mk-section ez-finalsection">
-      <div className="mk-wrap mk-wrap--wide">
-        <div className="mk-cta ez-final" data-reveal>
-          <div className="mk-cta__glow" aria-hidden="true" />
-          <div className="mk-cta__inner">
-            <h2>
-              {c.titleLines.map((line) => (
-                <span key={line} className="ez-final__line">
-                  {line}
-                </span>
-              ))}
-            </h2>
-            <div className="mk-cta__actions">
-              <Button variant="accent" size="lg" trailingIcon={<EZI.Arrow />} onClick={onConfigure}>
-                {c.cta}
-              </Button>
-            </div>
-            <p className="ez-final__note">{c.note}</p>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ---------------------------------------------------------------
-   9. Footer
+   8. Footer
    --------------------------------------------------------------- */
 function EZFooter({ t }) {
   const f = t.footer;
@@ -638,7 +590,9 @@ function EZFooter({ t }) {
           </div>
           {f.columns.map((col) => (
             <div key={col.heading}>
-              <h4>{col.heading}</h4>
+              {/* h3, not h4: the last heading before the footer is an h2, and a
+                  jump to h4 is a heading-order error. The kit styles both. */}
+              <h3>{col.heading}</h3>
               <ul>
                 {col.links.map((link) => (
                   <li key={link.label}>
@@ -666,6 +620,5 @@ window.EZSections = {
   EZEconomics,
   EZInstallers,
   EZTechnology,
-  EZFinalCta,
   EZFooter,
 };
