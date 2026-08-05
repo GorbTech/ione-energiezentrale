@@ -28,8 +28,10 @@ interface Window {
     defaultLocale: string;
     detect(): string;
     content(locale?: string): any;
+    /** Deep-merge a locale over the default, so a partial translation works. */
+    merge(base: any, over: any): any;
     available: string[];
   };
   EZ_CONTENT_EN: any;
-  EZ_CONTENT_DE?: any;
+  EZ_CONTENT_DE: any;
 }

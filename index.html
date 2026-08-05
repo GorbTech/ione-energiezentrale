@@ -62,6 +62,12 @@
   ]
 }
 </script>
+<!-- ez:hreflang -->
+<link rel="alternate" hreflang="en" href="http://51.75.241.106:8110/">
+<link rel="alternate" hreflang="de" href="http://51.75.241.106:8110/de/">
+<link rel="alternate" hreflang="x-default" href="http://51.75.241.106:8110/">
+<link rel="canonical" href="http://51.75.241.106:8110/">
+<!-- /ez:hreflang -->
 </head>
 <body class="mk">
 
@@ -191,7 +197,7 @@ Fault with component and address · Deviation caught before failure · Planned r
 <section><h2>Compare the monthly energy budget — not only the equipment price.</h2><p>An illustrative 120 m² semi-detached home, well insulated, underfloor heating, with solar PV on the roof.</p></section>
 <section><h2>Equipment · Cost · Payment</h2><p>Thirteen questions. The model sizes the system, prices it from the catalogue and turns it into a monthly figure. Contact details come last, and only to keep the result.</p>
 <p>The same calculation is available to software: 
-<a href="http://51.75.241.106:8110/v1/decide">GET http://51.75.241.106:8110/v1/decide</a>. 
+<a href="http://51.75.241.106:8110/v1/decide?lang=en">GET http://51.75.241.106:8110/v1/decide</a>. 
 Interface description: <a href="http://51.75.241.106:8110/openapi.json">/openapi.json</a>.</p>
 <p>Indicative example. Final pricing depends on the building, installation requirements, financing approval, energy use and available public support.</p></section>
 </article>
@@ -206,6 +212,7 @@ Interface description: <a href="http://51.75.241.106:8110/openapi.json">/openapi
 
 <!-- content first, then the model, then the compiled UI -->
 <script src="/ez/content/en.js"></script>
+<script src="/ez/content/de.js"></script>
 <script src="/ez/i18n.js"></script>
 <script src="/ez/model.js"></script>
 <script src="/dist/icons.js"></script>

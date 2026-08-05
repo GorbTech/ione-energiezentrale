@@ -27,22 +27,57 @@ const vm = require('vm');
 const ROOT = __dirname;
 const SITE_URL = (process.env.SITE_URL || 'http://51.75.241.106:8110').replace(/\/$/, '');
 
-/** Load the content tree exactly as the browser gets it. */
+/* Every locale the site ships. The default one owns `/`; the others get a
+   path of their own, because a language that is only a query parameter is a
+   language search engines and agents will not index separately. */
+const LOCALES = ['en', 'de'];
+const DEFAULT_LOCALE = 'en';
+const localePath = (code) => (code === DEFAULT_LOCALE ? '' : '/' + code);
+
+/** Load every content tree exactly as the browser gets it, merged the same way. */
 function loadContent() {
   const sandbox = { window: {} };
   vm.createContext(sandbox);
-  vm.runInContext(fs.readFileSync(path.join(ROOT, 'ez', 'content', 'en.js'), 'utf8'), sandbox, {
-    filename: 'ez/content/en.js',
+  ['ez/content/en.js', 'ez/content/de.js', 'ez/i18n.js'].forEach((file) => {
+    vm.runInContext(fs.readFileSync(path.join(ROOT, file), 'utf8'), sandbox, { filename: file });
   });
-  return sandbox.window.EZ_CONTENT_EN;
+  const trees = {};
+  LOCALES.forEach((code) => (trees[code] = sandbox.window.EZI18n.content(code)));
+  return trees;
 }
+
+/** <link rel="alternate" hreflang> for every locale, plus x-default. */
+function hreflangs(current) {
+  return LOCALES.map(
+    (code) =>
+      `<link rel="alternate" hreflang="${code}" href="${SITE_URL}${localePath(code)}/">`
+  )
+    .concat([`<link rel="alternate" hreflang="x-default" href="${SITE_URL}/">`])
+    .concat([`<link rel="canonical" href="${SITE_URL}${localePath(current)}/">`])
+    .join('\n');
+}
+
+/* The few words the static rendering adds of its own. Everything else comes
+   from the content tree. */
+const CHROME = {
+  en: {
+    components: 'System components',
+    engine: 'The same calculation is available to software: ',
+    docs: 'Interface description: ',
+  },
+  de: {
+    components: 'Komponenten des Systems',
+    engine: 'Dieselbe Berechnung steht auch Software offen: ',
+    docs: 'Schnittstellenbeschreibung: ',
+  },
+};
 
 const escape = (value) =>
   String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 /* ---- 1. static rendering of the page copy -------------------------------- */
 
-function staticHtml(t) {
+function staticHtml(t, locale) {
   const out = [];
   const p = (line) => out.push(line);
 
@@ -52,7 +87,8 @@ function staticHtml(t) {
 
   /* the schematic, as a list — an agent cannot read an SVG diagram */
   const d = t.hero.diagram;
-  p('<section><h2>System components</h2><ul>');
+  const chrome = CHROME[locale] || CHROME.en;
+  p(`<section><h2>${escape(chrome.components)}</h2><ul>`);
   Object.keys(d.nodes).forEach((key) => {
     if (/Sub$/.test(key)) return;
     const sub = d.nodes[key + 'Sub'];
@@ -95,9 +131,9 @@ function staticHtml(t) {
   p(`<section><h2>${escape(t.economics.title)}</h2><p>${escape(t.economics.lead)}</p></section>`);
 
   p(`<section><h2>${escape(t.configurator.title)}</h2><p>${escape(t.configurator.lead)}</p>`);
-  p('<p>The same calculation is available to software: ');
-  p(`<a href="${SITE_URL}/v1/decide">GET ${SITE_URL}/v1/decide</a>. `);
-  p(`Interface description: <a href="${SITE_URL}/openapi.json">/openapi.json</a>.</p>`);
+  p(`<p>${escape(chrome.engine)}`);
+  p(`<a href="${SITE_URL}/v1/decide?lang=${locale}">GET ${SITE_URL}/v1/decide</a>. `);
+  p(`${escape(chrome.docs)}<a href="${SITE_URL}/openapi.json">/openapi.json</a>.</p>`);
   p(`<p>${escape(t.legal.indicative)}</p></section>`);
 
   p('</article>');
@@ -106,7 +142,7 @@ function staticHtml(t) {
 
 /* ---- 2. llms.txt --------------------------------------------------------- */
 
-function llmsTxt(t) {
+function llmsTxt(t, locale) {
   return `# iONE EnergieZentrale
 
 > A home energy centre for European houses: heat pump, thermal storage,
@@ -140,7 +176,7 @@ An estimate is never a quotation.
 
 ## Pages
 
-- [Home](${SITE_URL}/) — the system, the layers, the configurator
+- [Home](${SITE_URL}${localePath(locale)}/) — the system, the layers, the configurator
 - [AI integration](${SITE_URL}/ai) — the engine, for software
 - [Privacy](${SITE_URL}/privacy)
 - [Imprint](${SITE_URL}/imprint)
@@ -202,14 +238,13 @@ Sitemap: ${SITE_URL}/sitemap.xml
 /* ---- 4. sitemap.xml ------------------------------------------------------ */
 
 function sitemapXml(stamp) {
-  const pages = [
-    { loc: '/', priority: '1.0' },
+  const pages = LOCALES.map((code) => ({ loc: localePath(code) + '/', priority: code === DEFAULT_LOCALE ? '1.0' : '0.9' })).concat([
     { loc: '/ai', priority: '0.9' },
     { loc: '/openapi.json', priority: '0.7' },
     { loc: '/llms.txt', priority: '0.7' },
     { loc: '/privacy', priority: '0.3' },
     { loc: '/imprint', priority: '0.3' },
-  ];
+  ]);
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${pages
@@ -518,46 +553,74 @@ POST ${SITE_URL}/v1/decide</code></pre>
 /* ---- write --------------------------------------------------------------- */
 
 function generate(fields) {
-  const t = loadContent();
+  const trees = loadContent();
+  const t = trees[DEFAULT_LOCALE];
   const stamp = new Date().toISOString().slice(0, 10);
 
-  /* The static copy goes inside #app, where React replaces it on mount.
-     Explicit markers rather than a pattern over the shell: the region this
-     owns has to be unmistakable, both for the next run and for a human
-     opening index.html. */
-  const shellFile = path.join(ROOT, 'index.html');
-  const shell = fs.readFileSync(shellFile, 'utf8');
   const OPEN = '<!-- ez:static generated by prerender.js -->';
   const CLOSE = '<!-- /ez:static -->';
-  const block = OPEN + '\n' + staticHtml(t) + '\n' + CLOSE;
+  const HREF_OPEN = '<!-- ez:hreflang -->';
+  const HREF_CLOSE = '<!-- /ez:hreflang -->';
 
-  /* Plain string surgery, not a pattern: the markers are fixed text and the
-     region they delimit must be replaced exactly, run after run. */
-  let next;
-  const from = shell.indexOf(OPEN);
-  const to = shell.indexOf(CLOSE);
-  if (from >= 0 && to > from) {
-    next = shell.slice(0, from) + block + shell.slice(to + CLOSE.length);
-  } else {
-    next = shell.replace('<div id="app"></div>', '<div id="app">\n' + block + '\n</div>');
+  /** Replace the region between two markers, inserting it after `anchor` the
+      first time round. */
+  function between(html, open, close, body, anchor) {
+    const from = html.indexOf(open);
+    const to = html.indexOf(close);
+    const block = open + '\n' + body + '\n' + close;
+    if (from >= 0 && to > from) return html.slice(0, from) + block + html.slice(to + close.length);
+    if (html.indexOf(anchor) < 0) throw new Error('anchor not found: ' + anchor);
+    return html.replace(anchor, anchor === '</head>' ? block + '\n' + anchor : anchor + '\n' + block);
   }
-  if (from < 0 && next === shell) {
-    /* The markers are absent and the shell has no #app to put them in. */
+
+  /* ---- the English shell owns index.html --------------------------------- */
+  const shellFile = path.join(ROOT, 'index.html');
+  let shell = fs.readFileSync(shellFile, 'utf8');
+  shell = between(shell, OPEN, CLOSE, staticHtml(t, DEFAULT_LOCALE), '<div id="app"></div>');
+  if (shell.indexOf('<div id="app">' + '\n' + OPEN) < 0 && shell.indexOf(OPEN) < 0) {
     throw new Error('could not place the static rendering in index.html');
   }
-  fs.writeFileSync(shellFile, next);
+  shell = between(shell, HREF_OPEN, HREF_CLOSE, hreflangs(DEFAULT_LOCALE), '</head>');
+  fs.writeFileSync(shellFile, shell);
 
-  const files = {
+  /* ---- every other locale is that shell, translated ---------------------- */
+  const pages = {};
+  LOCALES.filter((code) => code !== DEFAULT_LOCALE).forEach((code) => {
+    const tree = trees[code];
+    let html = shell;
+    html = html.replace('<html lang="en">', `<html lang="${code}">`);
+    html = html.replace(
+      /<title>[\s\S]*?<\/title>/,
+      '<title>' + escape(tree.meta.title) + '</title>'
+    );
+    html = html.replace(
+      /<meta name="description" content="[\s\S]*?">/,
+      '<meta name="description" content="' + escape(tree.meta.description) + '">'
+    );
+    html = between(html, OPEN, CLOSE, staticHtml(tree, code), '<div id="app"></div>');
+    html = between(html, HREF_OPEN, HREF_CLOSE, hreflangs(code), '</head>');
+    pages[code + '.html'] = html;
+  });
+
+  const files = Object.assign({}, pages, {
     'ai.html': aiPage(t),
-    'llms.txt': llmsTxt(t),
+    'llms.txt': llmsTxt(t, DEFAULT_LOCALE),
     'robots.txt': robotsTxt(),
     'sitemap.xml': sitemapXml(stamp),
     'openapi.json': JSON.stringify(openapiJson(fields), null, 2) + '\n',
-  };
+  });
+  LOCALES.filter((code) => code !== DEFAULT_LOCALE).forEach((code) => {
+    files['llms.' + code + '.txt'] = llmsTxt(trees[code], code);
+  });
+
   Object.keys(files).forEach((name) => fs.writeFileSync(path.join(ROOT, name), files[name]));
 
   return {
-    staticChars: staticHtml(t).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().length,
+    locales: LOCALES,
+    staticChars: LOCALES.map(
+      (code) =>
+        code + ':' + staticHtml(trees[code], code).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().length
+    ).join(' '),
     files: Object.keys(files),
     siteUrl: SITE_URL,
   };

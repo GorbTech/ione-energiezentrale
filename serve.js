@@ -403,8 +403,11 @@ const server = http.createServer((req, res) => {
     res.writeHead(403);
     return res.end('Forbidden');
   }
-  /* clean URLs: /imprint -> imprint.html */
-  if (!path.extname(filePath) && fs.existsSync(filePath + '.html')) filePath += '.html';
+  /* clean URLs: /imprint -> imprint.html, /de -> de.html, /de/ -> de.html */
+  if (!path.extname(filePath)) {
+    const bare = filePath.replace(/\/$/, '');
+    if (fs.existsSync(bare + '.html')) filePath = bare + '.html';
+  }
 
   fs.stat(filePath, (err, stat) => {
     if (err || !stat.isFile()) {
