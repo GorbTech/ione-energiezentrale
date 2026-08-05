@@ -201,7 +201,9 @@ function EZHero({ t }) {
     <section className="ez-hero" id="top">
       <div className="mk-wrap mk-wrap--wide ez-hero__inner">
         <div className="ez-hero__col">
-          <span className="mk-kicker">{t.hero.kicker}</span>
+          <span className="mk-kicker" data-fit-line="">
+            {t.hero.kicker}
+          </span>
           <h1 className="ez-hero__title">
             {t.hero.titleLines.map((line, index) => (
               <span key={line}>
@@ -210,7 +212,9 @@ function EZHero({ t }) {
               </span>
             ))}
           </h1>
-          <p className="ez-hero__lead">{t.hero.lead}</p>
+          <p className="ez-hero__lead" data-fit-line=".ez-hero .mk-kicker">
+            {t.hero.lead}
+          </p>
         </div>
 
         <EZFlowDiagram t={t} />
@@ -287,13 +291,6 @@ function EZSystem({ t }) {
           <h2 id="ez-system-title">{s.title}</h2>
           <p>{s.lead}</p>
         </div>
-
-        <figure className="ez-system__figure" data-reveal>
-          <picture>
-            <source srcSet={s.image.webp} type="image/webp" />
-            <img src={s.image.fallback} alt={s.image.alt} width="1600" height="800" loading="lazy" />
-          </picture>
-        </figure>
 
         <div className="ez-orbit" data-reveal>
           <div className="ez-layers">

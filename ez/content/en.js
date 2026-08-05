@@ -130,6 +130,8 @@ window.EZ_CONTENT_EN = {
   system: {
     kicker: 'The system',
     title: 'One system. Multiple energy layers.',
+    /* Not rendered at the moment — the section shows the layer picker alone.
+       Kept so putting it back is a markup change, not a hunt for the file. */
     image: {
       webp: '/assets/img/ione-all-in-one.webp',
       fallback: '/assets/img/ione-all-in-one.jpg',

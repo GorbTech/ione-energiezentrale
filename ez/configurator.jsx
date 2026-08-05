@@ -619,7 +619,7 @@ function EZConfigurator({ t, euro, catalog }) {
         <div className="mk-section__head" data-reveal>
           <span className="mk-kicker">{conf.kicker}</span>
           <h2 id="ez-conf-title">{conf.title}</h2>
-          <p>{conf.lead}</p>
+          <p data-fit-line="">{conf.lead}</p>
         </div>
 
         <div className="ez-conf" data-reveal>

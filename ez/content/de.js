@@ -42,7 +42,7 @@ window.EZ_CONTENT_DE = {
   },
 
   hero: {
-    kicker: 'Energiezentrale',
+    kicker: 'Hausenergiezentrale',
     titleLines: ['Angenehmes Klima', 'das ganze Jahr.'],
     lead:
       'Heizen, Kühlen, Warmwasser, Stromspeicher, intelligentes Energiemanagement und optimierte Zahlungen.',
@@ -116,6 +116,8 @@ window.EZ_CONTENT_DE = {
   system: {
     kicker: 'Das System',
     title: 'Ein System. Mehrere Energieebenen.',
+    /* Derzeit nicht dargestellt; der Text bleibt, damit die Rückkehr des
+       Bildes eine Markup-Änderung bleibt. */
     image: {
       alt:
         'Das iONE System: Wärmepumpe, Speicher, Warmwasser, Hydraulikmodul, Fernüberwachung, Netz, Photovoltaik und dynamische Tarife rund um die Ebene iONE Intelligence',

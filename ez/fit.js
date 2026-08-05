@@ -85,6 +85,51 @@
     section.style.setProperty('--ez-fit', Math.round(scale * 1000) / 1000);
   }
 
+  /* ---- lines that must not outgrow what they sit under --------------------
+     A subheading tuned by hand to one string in one language breaks the moment
+     the text is translated: German runs 10–15 % longer and overflows. So the
+     size is measured rather than declared. Mark the element with
+
+       data-fit-line="<selector>"   fit to that element's ink width
+       data-fit-line=""             fit to the element's own box width
+
+     and it holds one line at any length, in any language. Only while the
+     stylesheet asks for one line — where it lets the text wrap, the inline
+     size is removed and the sheet decides again. */
+
+  var MIN_LINE_PX = 11;
+
+  function inkWidth(element) {
+    var range = document.createRange();
+    range.selectNodeContents(element);
+    return range.getBoundingClientRect().width;
+  }
+
+  function fitLine(element) {
+    element.style.removeProperty('font-size');
+    if (getComputedStyle(element).whiteSpace !== 'nowrap') return;
+
+    var selector = element.getAttribute('data-fit-line');
+    var reference = selector
+      ? document.querySelector(selector)
+      : null;
+    var room = reference ? inkWidth(reference) : element.getBoundingClientRect().width;
+    var ink = inkWidth(element);
+    if (!room || !ink) return;
+
+    /* Text width scales with the size, so one pass lands it; 2 % is held back
+       for the font metrics differing slightly between browsers. */
+    var base = parseFloat(getComputedStyle(element).fontSize);
+    var size = Math.min(base, (base * room * 0.98) / ink);
+    if (size < MIN_LINE_PX) size = MIN_LINE_PX;
+    element.style.fontSize = Math.round(size * 100) / 100 + 'px';
+  }
+
+  function fitLines() {
+    var lines = document.querySelectorAll('[data-fit-line]');
+    for (var i = 0; i < lines.length; i++) fitLine(lines[i]);
+  }
+
   function fitAll() {
     var root = document.documentElement;
     root.style.setProperty('--ez-header', headerHeight() + 'px');
@@ -93,6 +138,7 @@
     if (query.matches && sections.length) root.setAttribute('data-ez-fit', '');
     else root.removeAttribute('data-ez-fit');
     sections.forEach(fit);
+    fitLines();
   }
 
   function watch() {

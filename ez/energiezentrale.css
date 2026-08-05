@@ -83,7 +83,9 @@ body {
    at every window width rather than fitting at one and breaking at the next. */
 @container (min-width: 950px) {
   .ez-configurator .mk-section__head p {
-    font-size: 1.18cqi;
+    /* One line. The size is measured at run time by ez/fit.js against the
+       column — a value tuned by hand to one string overflowed as soon as the
+       page was translated. */
     white-space: nowrap;
   }
 }
@@ -205,6 +207,9 @@ body {
 /* In the hero the kicker is not an eyebrow but the poster line above the
    statement: heavy uppercase against the light display type under it. */
 .ez-hero .mk-kicker {
+  /* The upper bound only; ez/fit.js brings it down where a longer translation
+     would run past the column. */
+  white-space: nowrap;
   font-size: clamp(2.75rem, 5.8vw, 5rem);
   /* Heavier than bold. Helvetica Neue Black exists on macOS and iOS; where the
      family stops at bold the stroke supplies the extra weight, so the line
@@ -257,7 +262,9 @@ body {
    the size it would ask for is too small to read, so the line wraps instead. */
 @container (min-width: 950px) {
   .ez-hero__lead {
-    font-size: 1.18cqi;
+    /* One line, never wider than the poster line above it. ez/fit.js measures
+       both and sets the size; hand-tuning it to the English string is what
+       broke on the German one. */
     white-space: nowrap;
   }
 }
@@ -487,14 +494,6 @@ body {
 }
 
 /* ---------- 4. system: the photograph, then the layers ------------------- */
-.ez-system__figure {
-  margin: 0 0 clamp(2rem, 4vw, 3rem);
-}
-.ez-system__figure img {
-  width: 100%;
-  height: auto;
-  border-radius: var(--radius-xl);
-}
 .ez-orbit {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -1667,14 +1666,12 @@ body {
      ceiling is on the width, derived from the drawing's own proportions —
      capping the height alone would letterbox them inside a full-width frame. */
   [data-ez-fit] .ez-hero__visual {
-    /* 600 : 394 is the schematic's viewBox. No padding to add any more. */
+    /* 600 : 394 is the schematic's viewBox. No padding to add any more.
+       Left, not centred: the poster line, the statement and the lead above it
+       all start at the column edge, and a centred drawing under them read as
+       the one element that had been forgotten. */
     max-width: calc(40svh * 600 / 394);
-    margin-inline: auto;
-  }
-  [data-ez-fit] .ez-system__figure {
-    /* the photograph is 1600 × 800 */
-    max-width: calc(24svh * 2);
-    margin-inline: auto;
+    margin-inline: 0;
   }
 }
 
