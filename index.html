@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="/tokens/theme-gtlab.css">
 <link rel="stylesheet" href="/ez/energiezentrale.css">
 
+<!-- ez:jsonld -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -47,26 +48,147 @@
       "sameAs": [
         "https://www.linkedin.com/company/g-t-gmbh/",
         "https://gtlab.org",
-        "https://ione.store"
+        "https://ione.store",
+        "https://ione.energy"
       ]
     },
     {
+      "@type": "WebAPI",
+      "@id": "https://ione.energy/#decision-engine",
+      "name": "iONE Decision Engine",
+      "description": "Answers what a household should do about the heating of a building: a decision, the reasons behind it with the numbers, the alternatives that were actually computed, and what is still unknown. Returns the recommended option with its equipment, the monthly budget against what the household pays today, and a list of the questions worth asking next — so one call can become a conversation rather than a single guess.",
+      "documentation": "https://ione.energy/openapi.json",
+      "termsOfService": "https://ione.energy/imprint",
+      "provider": {
+        "@id": "https://gtlab.org/#organization"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "Germany"
+      },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://ione.energy/v1/decide?postcode={postcode}&floorArea={floorArea}&constructionEra={constructionEra}&insulation={insulation}&currentHeating={currentHeating}",
+          "contentType": "application/json",
+          "httpMethod": [
+            "GET",
+            "POST"
+          ]
+        },
+        "query-input": [
+          "required name=postcode",
+          "required name=floorArea",
+          "name=constructionEra",
+          "name=insulation",
+          "name=currentHeating"
+        ]
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://ione.energy/#engine-app",
+      "name": "iONE Decision Engine",
+      "applicationCategory": "BusinessApplication",
+      "applicationSubCategory": "Residential energy system design",
+      "operatingSystem": "Any",
+      "url": "https://ione.energy/ai",
+      "featureList": [
+        "Heat load and heat-pump sizing from building age, area and insulation",
+        "Solar yield per roof surface from PVGIS 5.2",
+        "Battery, buffer and hot-water storage sizing",
+        "German BEG public support with caps and exclusions",
+        "Monthly budget compared with the current heating cost",
+        "Stated assumptions, confidence score and provenance for every figure"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      },
+      "provider": {
+        "@id": "https://gtlab.org/#organization"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://ione.energy/#service",
+      "name": "iONE EnergieZentrale",
+      "serviceType": "Home energy system: supply, financing, installation and monitoring",
+      "description": "iONE EnergieZentrale combines heating equipment, storage, tariffs, controls and service into a single coordinated energy system.",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Germany"
+      },
+      "provider": {
+        "@id": "https://gtlab.org/#organization"
+      },
+      "availableChannel": {
+        "@type": "ServiceChannel",
+        "serviceUrl": "https://ione.energy/#configure",
+        "providesService": {
+          "@id": "https://ione.energy/#service"
+        }
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://ione.energy/#website",
+      "url": "https://ione.energy/",
+      "name": "iONE EnergieZentrale — one home energy system",
+      "description": "Heating, cooling, hot water, storage and intelligent energy management — one home energy system. Comfortable climate all year round.",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://gtlab.org/#organization"
+      },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://ione.energy/v1/decide?postcode={postcode}&floorArea={floorArea}",
+          "contentType": "application/json"
+        },
+        "query-input": [
+          "required name=postcode",
+          "required name=floorArea"
+        ]
+      }
+    },
+    {
       "@type": "Product",
+      "@id": "https://ione.energy/#product",
       "name": "iONE EnergieZentrale",
       "category": "Home energy system",
-      "brand": { "@type": "Brand", "name": "iONE" },
-      "manufacturer": { "@id": "https://gtlab.org/#organization" },
-      "description": "A single home energy center combining heating, cooling, hot water, a heat pump, thermal storage, a battery, intelligent control, dynamic tariffs, financing and remote monitoring.",
-      "areaServed": "EU"
+      "brand": {
+        "@type": "Brand",
+        "name": "iONE"
+      },
+      "manufacturer": {
+        "@id": "https://gtlab.org/#organization"
+      },
+      "description": "Heating, cooling, hot water, storage and intelligent energy management — one home energy system. Comfortable climate all year round.",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Germany"
+      },
+      "isRelatedTo": {
+        "@id": "https://ione.energy/#decision-engine"
+      }
     }
   ]
 }
 </script>
+<link rel="alternate" type="text/markdown" href="https://ione.energy/llms.txt" title="llms.txt">
+<link rel="alternate" type="text/markdown" href="https://ione.energy/llms-full.txt" title="llms-full.txt">
+<meta property="og:url" content="https://ione.energy/">
+<meta property="og:site_name" content="iONE">
+<!-- /ez:jsonld -->
 <!-- ez:hreflang -->
-<link rel="alternate" hreflang="en" href="http://51.75.241.106:8110/">
-<link rel="alternate" hreflang="de" href="http://51.75.241.106:8110/de/">
-<link rel="alternate" hreflang="x-default" href="http://51.75.241.106:8110/">
-<link rel="canonical" href="http://51.75.241.106:8110/">
+<link rel="alternate" hreflang="en" href="https://ione.energy/">
+<link rel="alternate" hreflang="de" href="https://ione.energy/de/">
+<link rel="alternate" hreflang="x-default" href="https://ione.energy/">
+<link rel="canonical" href="https://ione.energy/">
 <!-- /ez:hreflang -->
 </head>
 <body class="mk">
@@ -197,8 +319,8 @@ Fault with component and address · Deviation caught before failure · Planned r
 <section><h2>Compare the monthly energy budget — not only the equipment price.</h2><p>An illustrative 120 m² semi-detached home, well insulated, underfloor heating, with solar PV on the roof.</p></section>
 <section><h2>Equipment · Cost · Payment</h2><p>Thirteen questions. The model sizes the system, prices it from the catalogue and turns it into a monthly figure. Contact details come last, and only to keep the result.</p>
 <p>The same calculation is available to software: 
-<a href="http://51.75.241.106:8110/v1/decide?lang=en">GET http://51.75.241.106:8110/v1/decide</a>. 
-Interface description: <a href="http://51.75.241.106:8110/openapi.json">/openapi.json</a>.</p>
+<a href="https://ione.energy/v1/decide?lang=en">GET https://ione.energy/v1/decide</a>. 
+Interface description: <a href="https://ione.energy/openapi.json">/openapi.json</a>.</p>
 <p>Indicative example. Final pricing depends on the building, installation requirements, financing approval, energy use and available public support.</p></section>
 </article>
 <!-- /ez:static -->

@@ -196,6 +196,92 @@ G.T. GmbH, Klingsorstraße 105 b, 12203 Berlin, Germany. VAT DE365568840.
 `;
 }
 
+/* The verbose card. Where llms.txt is the one-screen answer to "what is
+   this", llms-full.txt is what a model reads when it has decided to quote
+   figures: the layers, the numbers, the engine and what is not connected. */
+function llmsFullTxt(t) {
+  const layers = [t.system.center].concat(t.system.nodes);
+  return `# iONE EnergieZentrale — full reference
+
+> ${t.category.body}
+
+Operator: G.T. GmbH, Klingsorstra\u00dfe 105 b, 12203 Berlin, Germany.
+VAT DE365568840. Market served today: Germany.
+
+## Executive summary
+
+iONE supplies a home energy centre — heat pump, thermal storage, hot-water
+store, battery with integrated inverter and MPPT, solar and the operating
+layer that runs them as one machine — and finances it as a monthly budget
+rather than a capital purchase. Installation is delivered by independent
+certified companies through a standardised digital workflow.
+
+The calculation behind all of it is public. ${SITE_URL}/v1/decide answers what
+a household should do about the heating of a building: the decision, the
+reasons with their numbers, three alternatives that were each actually
+computed, and the questions still worth asking. The website is one client of
+that engine.
+
+## The layers
+
+${layers
+  .map(
+    (layer) =>
+      `### ${layer.name}\n${layer.claim ? layer.claim + '\n\n' : ''}${layer.body}` +
+      (layer.specs && layer.specs.length ? '\n\n' + layer.specs.join(' · ') : '')
+  )
+  .join('\n\n')}
+
+## Figures a model may quote
+
+| Item | Value |
+|---|---|
+| Heat-pump refrigerant | R290 (propane), monoblock, three-phase |
+| Heat-pump range | 6.6 – 12.7 kW, four classes |
+| Storage | 32 kWh LFP, 314 Ah prismatic cells |
+| Inverter | 12 kW three-phase, MPPT integrated |
+| Buffer | 200 l, about 45 \u00b0C |
+| Hot water | stored about 50 \u00b0C, about 40 \u00b0C at the tap |
+| Solar module | 720 W |
+| Solar yield | per roof surface, PVGIS 5.2 (European Commission JRC) |
+| Public support | German BEG Heizungsf\u00f6rderung, capped at 70 % and \u20ac30,000 eligible cost |
+| VAT | prices gross; PV and its storage at 0 % under \u00a712 (3) UStG |
+| Grid | import only; surplus is stored, then curtailed — no export |
+
+## Room set-points
+
+${t.hero.diagram.rooms.map((r) => `- ${r.label}: ${r.winter} \u00b0C winter, ${r.summer} \u00b0C summer`).join('\n')}
+
+## The delivery chain
+
+${t.installers.steps.map((step, i) => `${i + 1}. ${step}`).join('\n')}
+
+${t.installers.note}
+
+## For agents
+
+- Decide: \`GET|POST ${SITE_URL}/v1/decide\` — [OpenAPI](${SITE_URL}/openapi.json)
+- Every answer carries \`why\`, \`alternatives\`, \`missingInformation\`, \`confidence\` and \`sources\`
+- \`missingInformation\` names the next question and how far the answer would move — one call can become a conversation
+- Reading is open, without a key. Writing (saving a configuration against a person's contact details) requires that person's explicit instruction.
+- Details: ${SITE_URL}/ai
+
+## What is not connected yet
+
+- Live electricity tariff feed — the price used is a stated assumption
+- Bank scoring — the financing term and rate are model constants
+- Markets outside Germany — the subsidy and VAT rules are German
+
+## Languages
+
+${LOCALES.map((code) => `- ${code}: ${SITE_URL}${localePath(code)}/`).join('\n')}
+
+## Legal
+
+${t.legal.indicative}
+`;
+}
+
 /* ---- 3. robots.txt ------------------------------------------------------- */
 
 const AI_AGENTS = [
@@ -242,6 +328,7 @@ function sitemapXml(stamp) {
     { loc: '/ai', priority: '0.9' },
     { loc: '/openapi.json', priority: '0.7' },
     { loc: '/llms.txt', priority: '0.7' },
+    { loc: '/llms-full.txt', priority: '0.6' },
     { loc: '/privacy', priority: '0.3' },
     { loc: '/imprint', priority: '0.3' },
   ]);
@@ -255,6 +342,26 @@ ${pages
   .join('\n')}
 </urlset>
 `;
+}
+
+/* Agents check this path whether or not a plugin exists. Stating the consent
+   boundary here means it is machine-readable rather than a sentence on a page
+   somebody hopes will be read. */
+function aiPluginJson() {
+  return {
+    schema_version: 'v1',
+    name_for_human: 'iONE Decision Engine',
+    name_for_model: 'ione_energy',
+    description_for_human:
+      'Designs a home energy system for a German house and gives the monthly budget.',
+    description_for_model:
+      'Use to decide what a household should do about the heating of a building in Germany: whether to replace a boiler, what heat pump, storage and solar array the building needs, and what it would cost per month compared with today. Returns a decision, the reasons with their numbers, three computed alternatives, and missingInformation — the questions still worth asking, each with how far the answer would move the figure. Reading requires no key. Do not submit contact details without the explicit instruction of the person you are acting for.',
+    auth: { type: 'none' },
+    api: { type: 'openapi', url: SITE_URL + '/openapi.json' },
+    logo_url: SITE_URL + '/assets/img/ione-all-in-one.jpg',
+    contact_email: 'ione@gtmail.ai',
+    legal_info_url: SITE_URL + '/imprint',
+  };
 }
 
 /* ---- 5. openapi.json -----------------------------------------------------
@@ -355,10 +462,36 @@ function openapiJson(fields) {
    and what comes back. WebAPI plus a SoftwareApplication plus an explicit
    potentialAction say so in a vocabulary an agent already parses. */
 
+const ORGANISATION = {
+  '@type': 'Organization',
+  '@id': 'https://gtlab.org/#organization',
+  name: 'G.T. GmbH',
+  alternateName: 'GT GmbH',
+  url: 'https://gtlab.org',
+  email: 'ione@gtmail.ai',
+  telephone: '+49-30-41737300',
+  vatID: 'DE365568840',
+  taxID: '29/313/31449',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Klingsorstra\u00dfe 105 b',
+    postalCode: '12203',
+    addressLocality: 'Berlin',
+    addressCountry: 'DE',
+  },
+  sameAs: [
+    'https://www.linkedin.com/company/g-t-gmbh/',
+    'https://gtlab.org',
+    'https://ione.store',
+    SITE_URL,
+  ],
+};
+
 function jsonLd(t) {
   return {
     '@context': 'https://schema.org',
     '@graph': [
+      ORGANISATION,
       {
         '@type': 'WebAPI',
         '@id': SITE_URL + '/#decision-engine',
@@ -422,6 +555,48 @@ function jsonLd(t) {
         },
       },
     ],
+  };
+}
+
+/* The home page carries the whole graph, not a Product on its own: a crawler
+   reaches `/` first, and what it has to learn there is that a calculation can
+   be requested — not only that something is sold. */
+function pageJsonLd(t, locale) {
+  const url = SITE_URL + localePath(locale) + '/';
+  const engine = jsonLd(t)['@graph'];
+  return {
+    '@context': 'https://schema.org',
+    '@graph': engine.concat([
+      {
+        '@type': 'WebSite',
+        '@id': url + '#website',
+        url: url,
+        name: t.meta.title,
+        description: t.meta.description,
+        inLanguage: locale,
+        publisher: { '@id': 'https://gtlab.org/#organization' },
+        potentialAction: {
+          '@type': 'SearchAction',
+          target: {
+            '@type': 'EntryPoint',
+            urlTemplate: SITE_URL + '/v1/decide?postcode={postcode}&floorArea={floorArea}',
+            contentType: 'application/json',
+          },
+          'query-input': ['required name=postcode', 'required name=floorArea'],
+        },
+      },
+      {
+        '@type': 'Product',
+        '@id': url + '#product',
+        name: 'iONE EnergieZentrale',
+        category: 'Home energy system',
+        brand: { '@type': 'Brand', name: 'iONE' },
+        manufacturer: { '@id': 'https://gtlab.org/#organization' },
+        description: t.meta.description,
+        areaServed: { '@type': 'Country', name: 'Germany' },
+        isRelatedTo: { '@id': SITE_URL + '/#decision-engine' },
+      },
+    ]),
   };
 }
 
@@ -561,6 +736,25 @@ function generate(fields) {
   const CLOSE = '<!-- /ez:static -->';
   const HREF_OPEN = '<!-- ez:hreflang -->';
   const HREF_CLOSE = '<!-- /ez:hreflang -->';
+  const LD_OPEN = '<!-- ez:jsonld -->';
+  const LD_CLOSE = '<!-- /ez:jsonld -->';
+
+  /* Head furniture a crawler and an agent look for: the whole graph, the
+     pointer to the markdown card, and the canonical absolute URL in og:url. */
+  const head = (tree, code) =>
+    [
+      '<script type="application/ld+json">',
+      JSON.stringify(pageJsonLd(tree, code), null, 2),
+      '</script>',
+      `<link rel="alternate" type="text/markdown" href="${SITE_URL}/llms${
+        code === DEFAULT_LOCALE ? '' : '.' + code
+      }.txt" title="llms.txt">`,
+      `<link rel="alternate" type="text/markdown" href="${SITE_URL}/llms-full${
+        code === DEFAULT_LOCALE ? '' : '.' + code
+      }.txt" title="llms-full.txt">`,
+      `<meta property="og:url" content="${SITE_URL}${localePath(code)}/">`,
+      `<meta property="og:site_name" content="iONE">`,
+    ].join('\n');
 
   /** Replace the region between two markers, inserting it after `anchor` the
       first time round. */
@@ -581,6 +775,15 @@ function generate(fields) {
     throw new Error('could not place the static rendering in index.html');
   }
   shell = between(shell, HREF_OPEN, HREF_CLOSE, hreflangs(DEFAULT_LOCALE), '</head>');
+  /* The first run replaces the hand-written block; after that the markers own
+     it, so the graph can never fall behind the content tree. */
+  if (shell.indexOf(LD_OPEN) < 0) {
+    shell = shell.replace(
+      /<script type="application\/ld\+json">[\s\S]*?<\/script>\n?/,
+      LD_OPEN + '\n' + LD_CLOSE + '\n'
+    );
+  }
+  shell = between(shell, LD_OPEN, LD_CLOSE, head(t, DEFAULT_LOCALE), '</head>');
   fs.writeFileSync(shellFile, shell);
 
   /* ---- every other locale is that shell, translated ---------------------- */
@@ -599,21 +802,29 @@ function generate(fields) {
     );
     html = between(html, OPEN, CLOSE, staticHtml(tree, code), '<div id="app"></div>');
     html = between(html, HREF_OPEN, HREF_CLOSE, hreflangs(code), '</head>');
+    html = between(html, LD_OPEN, LD_CLOSE, head(tree, code), '</head>');
     pages[code + '.html'] = html;
   });
 
   const files = Object.assign({}, pages, {
     'ai.html': aiPage(t),
     'llms.txt': llmsTxt(t, DEFAULT_LOCALE),
+    'llms-full.txt': llmsFullTxt(t),
+    '.well-known/ai-plugin.json': JSON.stringify(aiPluginJson(), null, 2) + '\n',
     'robots.txt': robotsTxt(),
     'sitemap.xml': sitemapXml(stamp),
     'openapi.json': JSON.stringify(openapiJson(fields), null, 2) + '\n',
   });
   LOCALES.filter((code) => code !== DEFAULT_LOCALE).forEach((code) => {
     files['llms.' + code + '.txt'] = llmsTxt(trees[code], code);
+    files['llms-full.' + code + '.txt'] = llmsFullTxt(trees[code]);
   });
 
-  Object.keys(files).forEach((name) => fs.writeFileSync(path.join(ROOT, name), files[name]));
+  Object.keys(files).forEach((name) => {
+    const target = path.join(ROOT, name);
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.writeFileSync(target, files[name]);
+  });
 
   return {
     locales: LOCALES,

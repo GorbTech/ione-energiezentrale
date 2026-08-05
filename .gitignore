@@ -27,6 +27,9 @@ node_modules/
 /de.html
 /llms.txt
 /llms.*.txt
+/llms-full.txt
+/llms-full.*.txt
+/.well-known/
 /robots.txt
 /sitemap.xml
 /openapi.json
