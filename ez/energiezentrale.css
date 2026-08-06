@@ -1830,17 +1830,19 @@ body {
   right: clamp(1rem, 3vw, 2rem);
   bottom: clamp(1rem, 3vw, 2rem);
   z-index: 60;
-  padding: var(--space-3) var(--space-5);
+  width: 56px;
+  height: 56px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
   border: none;
-  border-radius: var(--radius-pill);
+  border-radius: 50%;
   background: var(--ink-900);
   color: var(--white);
-  font-family: var(--font-display);
-  font-size: 0.8125rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
   cursor: pointer;
   box-shadow: var(--shadow-md);
+  transition: background var(--dur-base) var(--ease-standard);
 }
 .ez-ask:hover {
   background: var(--ink-800);
@@ -1853,7 +1855,7 @@ body {
 .ez-consultant {
   position: fixed;
   right: clamp(1rem, 3vw, 2rem);
-  bottom: calc(clamp(1rem, 3vw, 2rem) + 56px);
+  bottom: calc(clamp(1rem, 3vw, 2rem) + 68px);
   z-index: 60;
   width: min(400px, calc(100vw - 2rem));
   max-height: min(600px, calc(100vh - 8rem));

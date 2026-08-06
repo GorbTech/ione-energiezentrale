@@ -12,6 +12,8 @@
 
 /* global React */
 
+const Glyph = window.EZIcons;
+
 function EZConsultant({ t }) {
   const c = t.chat;
   const [open, setOpen] = React.useState(false);
@@ -69,14 +71,20 @@ function EZConsultant({ t }) {
 
   return (
     <React.Fragment>
+      {/* Icon only, like the assistant on the other iONE sites. The words
+          live in the label, so a screen reader and a hover both get them. */}
       <button
         type="button"
         className={`ez-ask${open ? ' is-open' : ''}`}
         aria-expanded={open}
         aria-controls="ez-consultant"
+        aria-label={open ? c.close : c.launcher}
+        title={open ? c.close : c.launcher}
         onClick={() => setOpen((value) => !value)}
       >
-        {open ? c.close : c.launcher}
+        <span aria-hidden="true">
+          {open ? <Glyph.Close size={22} /> : <Glyph.Bot size={24} />}
+        </span>
       </button>
 
       {open && (
