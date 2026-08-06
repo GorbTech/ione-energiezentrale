@@ -22,6 +22,7 @@ interface Window {
   EZIcons: any;
   EZSections: any;
   EZConfigurator: any;
+  EZConsultant: any;
   EZModel: typeof import('./model');
   EZI18n: {
     locales: Record<string, any>;

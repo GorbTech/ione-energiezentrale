@@ -116,6 +116,12 @@ function staticHtml(t, locale) {
   });
   p('</section>');
 
+  p(`<section><h2>${escape(t.configurator.title)}</h2><p>${escape(t.configurator.lead)}</p>`);
+  p(`<p>${escape(chrome.engine)}`);
+  p(`<a href="${SITE_URL}/v1/decide?lang=${locale}">GET ${SITE_URL}/v1/decide</a>. `);
+  p(`${escape(chrome.docs)}<a href="${SITE_URL}/openapi.json">/openapi.json</a>.</p>`);
+  p(`<p>${escape(t.legal.indicative)}</p></section>`);
+
   p(`<section><h2>${escape(t.installers.title)}</h2><p>${escape(t.installers.body)}</p><ol>`);
   t.installers.steps.forEach((step) => p(`<li>${escape(step)}</li>`));
   p(`</ol><h3>${escape(t.installers.partnersTitle)}</h3><p>${escape(t.installers.partnersBody)}</p><ul>`);
@@ -129,12 +135,6 @@ function staticHtml(t, locale) {
   p(`</ul><p>${escape(t.technology.criteria)}</p><p>${escape(t.technology.evaluation)}</p></section>`);
 
   p(`<section><h2>${escape(t.economics.title)}</h2><p>${escape(t.economics.lead)}</p></section>`);
-
-  p(`<section><h2>${escape(t.configurator.title)}</h2><p>${escape(t.configurator.lead)}</p>`);
-  p(`<p>${escape(chrome.engine)}`);
-  p(`<a href="${SITE_URL}/v1/decide?lang=${locale}">GET ${SITE_URL}/v1/decide</a>. `);
-  p(`${escape(chrome.docs)}<a href="${SITE_URL}/openapi.json">/openapi.json</a>.</p>`);
-  p(`<p>${escape(t.legal.indicative)}</p></section>`);
 
   p('</article>');
   return out.join('\n');

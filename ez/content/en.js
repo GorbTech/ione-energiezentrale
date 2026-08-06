@@ -94,6 +94,34 @@ window.EZ_CONTENT_EN = {
     },
   },
 
+
+  /* ---- the consultant ------------------------------------------------ */
+  chat: {
+    launcher: 'Ask about your house',
+    close: 'Close',
+    title: 'Ask about your house',
+    intro:
+      'Answers come from the same model that prices the configurator, so a figure here is calculated rather than guessed.',
+    examples: [
+      'I have a 1978 house near Munich with an old gas boiler. Is it worth changing?',
+      'How large a heat pump would a 160 m\u00b2 house need?',
+      'What does the German subsidy actually cover?',
+    ],
+    placeholder: 'Your question',
+    inputLabel: 'Your question for the iONE consultant',
+    send: 'Ask',
+    thinking: 'Calculating\u2026',
+    computed: 'calculated by the engine',
+    note: 'An estimate from a model, never a quotation. Nothing you type is stored.',
+    errors: {
+      generic: 'The consultant could not be reached. Please try again.',
+      too_many_requests: 'Too many questions at once. Please wait a minute.',
+      daily_cap_reached: 'The consultant has reached its daily budget. Please try again tomorrow.',
+      assistant_unavailable: 'The consultant is unavailable at the moment.',
+      question_too_long: 'That question is too long \u2014 please shorten it.',
+    },
+  },
+
   /* ---- 3. Category shift ------------------------------------------- */
   category: {
     kicker: 'A different category',

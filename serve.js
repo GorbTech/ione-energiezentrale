@@ -14,6 +14,7 @@ const path = require('path');
 const build = require('./build.js');
 const decisionEngine = require('./api/decide.js');
 const geo = require('./geo.js');
+const consultant = require('./api/chat.js');
 
 const ROOT = __dirname;
 const PORT = Number(process.env.PORT) || 8107;
@@ -440,6 +441,19 @@ const server = http.createServer((req, res) => {
         );
     }
     return sendJson(res, 405, { error: 'method_not_allowed', allowed: ['GET', 'POST'] });
+  }
+
+  /* The consultant. It answers with the engine rather than about it: the
+     model is given /v1/decide as a tool, so a question about cost is computed,
+     not guessed. */
+  if (urlPath === '/api/chat') {
+    if (req.method !== 'POST') return sendJson(res, 405, { error: 'method_not_allowed' });
+    return readBody(req)
+      .then((payload) =>
+        consultant.handle(payload, { clientIp: geo.clientIp(req), engineDeps: engineDeps })
+      )
+      .then((out) => sendJson(res, out.code, out.body))
+      .catch((err) => sendJson(res, err.message === 'too_large' ? 413 : 400, { error: err.message }));
   }
 
   if (req.method === 'POST' && urlPath === '/api/lead') return handleLead(req, res);

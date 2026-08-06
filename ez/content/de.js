@@ -82,6 +82,33 @@ window.EZ_CONTENT_DE = {
     },
   },
 
+
+  chat: {
+    launcher: 'Frage zu Ihrem Haus',
+    close: 'Schlie\u00dfen',
+    title: 'Frage zu Ihrem Haus',
+    intro:
+      'Die Antworten kommen aus demselben Modell, das den Konfigurator rechnet \u2014 eine Zahl hier ist berechnet, nicht geraten.',
+    examples: [
+      'Haus von 1978 bei M\u00fcnchen, alter Gaskessel. Lohnt sich der Wechsel?',
+      'Wie gro\u00df m\u00fcsste die W\u00e4rmepumpe f\u00fcr 160 m\u00b2 sein?',
+      'Was deckt die BEG-F\u00f6rderung tats\u00e4chlich ab?',
+    ],
+    placeholder: 'Ihre Frage',
+    inputLabel: 'Ihre Frage an den iONE Berater',
+    send: 'Fragen',
+    thinking: 'Wird berechnet\u2026',
+    computed: 'vom Modell berechnet',
+    note: 'Eine Sch\u00e4tzung aus einem Modell, kein Angebot. Ihre Eingaben werden nicht gespeichert.',
+    errors: {
+      generic: 'Der Berater ist nicht erreichbar. Bitte erneut versuchen.',
+      too_many_requests: 'Zu viele Fragen auf einmal. Bitte eine Minute warten.',
+      daily_cap_reached: 'Das Tagesbudget des Beraters ist erreicht. Bitte morgen erneut versuchen.',
+      assistant_unavailable: 'Der Berater ist derzeit nicht verf\u00fcgbar.',
+      question_too_long: 'Die Frage ist zu lang \u2014 bitte k\u00fcrzen.',
+    },
+  },
+
   category: {
     kicker: 'Eine andere Kategorie',
     body:

@@ -8,6 +8,7 @@
 
 const S = window.EZSections;
 const ConfiguratorSection = window.EZConfigurator;
+const Consultant = window.EZConsultant;
 const DS = window.IONEDesignSystem_ec7bc5;
 
 /** Reveal sections as they enter the viewport, unless motion is reduced. */
@@ -168,14 +169,15 @@ function EZPage() {
         <S.EZHero t={t} />
         <S.EZCategory t={t} />
         <S.EZSystem t={t} />
+        {/* Straight after the layers: the reader has just seen what the system
+            is made of, and the next question is what it would cost them. */}
+        <ConfiguratorSection t={t} euro={euro} catalog={catalog} />
         <S.EZInstallers t={t} onOpen={() => setInstallerOpen(true)} />
         <S.EZTechnology t={t} />
-        {/* The illustrative case stands directly in front of the tool that
-            computes the same thing from real answers. */}
         <S.EZEconomics t={t} euro={euro} catalog={catalog} />
-        <ConfiguratorSection t={t} euro={euro} catalog={catalog} />
       </main>
       <S.EZFooter t={t} />
+      <Consultant t={t} />
       {installerOpen && <EZInstallerDialog t={t} onClose={() => setInstallerOpen(false)} />}
     </React.Fragment>
   );

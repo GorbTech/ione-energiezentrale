@@ -1812,3 +1812,175 @@ body {
     font-size: 0.75rem;
   }
 }
+
+/* ---------- the consultant ---------------------------------------------------
+   A launcher in the corner and a panel above it. Same monochrome as the rest;
+   the only colour is the cyan the design system reserves for live states. */
+.ez-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.ez-ask {
+  position: fixed;
+  right: clamp(1rem, 3vw, 2rem);
+  bottom: clamp(1rem, 3vw, 2rem);
+  z-index: 60;
+  padding: var(--space-3) var(--space-5);
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--ink-900);
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+}
+.ez-ask:hover {
+  background: var(--ink-800);
+}
+.ez-ask:focus-visible {
+  outline: 2px solid var(--ion-mint-500);
+  outline-offset: 2px;
+}
+
+.ez-consultant {
+  position: fixed;
+  right: clamp(1rem, 3vw, 2rem);
+  bottom: calc(clamp(1rem, 3vw, 2rem) + 56px);
+  z-index: 60;
+  width: min(400px, calc(100vw - 2rem));
+  max-height: min(600px, calc(100vh - 8rem));
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--ring-hairline), var(--shadow-lg);
+  overflow: hidden;
+}
+.ez-consultant__head {
+  padding: var(--space-5) var(--space-5) var(--space-4);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.ez-consultant__head h2 {
+  font: var(--text-h3);
+  letter-spacing: var(--tracking-tight);
+  color: var(--text-strong);
+}
+.ez-consultant__head p {
+  font: var(--text-body-sm);
+  color: var(--text-muted);
+  margin-top: var(--space-2);
+}
+
+.ez-consultant__log {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-4) var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.ez-consultant__seeds {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.ez-consultant__seeds button {
+  width: 100%;
+  text-align: left;
+  padding: var(--space-3);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  font: var(--text-body-sm);
+  color: var(--ink-700);
+  cursor: pointer;
+}
+.ez-consultant__seeds button:hover {
+  border-color: var(--ink-400);
+  color: var(--ink-900);
+}
+
+.ez-turn p {
+  font: var(--text-body-sm);
+  color: var(--ink-800);
+}
+.ez-turn p + p {
+  margin-top: var(--space-3);
+}
+.ez-turn--user {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--ink-75);
+}
+.ez-turn--user p {
+  color: var(--ink-900);
+  font-weight: var(--fw-medium);
+}
+.ez-turn__computed {
+  display: inline-block;
+  margin-top: var(--space-3);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-500);
+}
+.ez-consultant__busy,
+.ez-consultant__failed {
+  font: var(--text-body-sm);
+  color: var(--text-muted);
+}
+.ez-consultant__failed {
+  color: var(--danger-600);
+}
+
+.ez-consultant__ask {
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-5);
+  border-top: 1px solid var(--border-subtle);
+}
+.ez-consultant__ask input {
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  font: var(--text-body-sm);
+  color: var(--ink-900);
+}
+.ez-consultant__ask input:focus-visible {
+  outline: 2px solid var(--ink-900);
+  outline-offset: -1px;
+}
+.ez-consultant__ask button {
+  padding: var(--space-3) var(--space-4);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--ink-900);
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ez-consultant__ask button:disabled {
+  background: var(--ink-300);
+  cursor: default;
+}
+.ez-consultant__note {
+  padding: 0 var(--space-5) var(--space-4);
+  font-size: 0.6875rem;
+  color: var(--text-subtle);
+}
