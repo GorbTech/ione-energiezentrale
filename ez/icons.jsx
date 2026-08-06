@@ -121,17 +121,6 @@ window.EZIcons = {
       <path d="M12 3c2.6 2.6 4 5.6 4 9s-1.4 6.4-4 9c-2.6-2.6-4-5.6-4-9s1.4-6.4 4-9z" />
     </EZIconBase>
   ),
-  Bot: (p) => (
-    <EZIconBase {...p}>
-      <path d="M12 2v3" />
-      <circle cx="12" cy="2" r="1" />
-      <rect x="4" y="5" width="16" height="13" rx="3" />
-      <circle cx="9" cy="11" r="1.2" />
-      <circle cx="15" cy="11" r="1.2" />
-      <path d="M9.5 14.5h5" />
-      <path d="M2 10v3M22 10v3" />
-    </EZIconBase>
-  ),
   Close: (p) => (
     <EZIconBase {...p}>
       <path d="M6 6l12 12M18 6L6 18" />

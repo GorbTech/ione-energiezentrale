@@ -1830,22 +1830,41 @@ body {
   right: clamp(1rem, 3vw, 2rem);
   bottom: clamp(1rem, 3vw, 2rem);
   z-index: 60;
-  width: 56px;
-  height: 56px;
+  width: 60px;
+  height: 60px;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   padding: 0;
   border: none;
   border-radius: 50%;
-  background: var(--ink-900);
-  color: var(--white);
+  /* Light, because the figure is grey: on the near-black of the rest of the
+     page's buttons the visor disappeared into the background. */
+  background: var(--white);
+  color: var(--ink-900);
   cursor: pointer;
-  box-shadow: var(--shadow-md);
-  transition: background var(--dur-base) var(--ease-standard);
+  box-shadow: var(--ring-hairline), var(--shadow-md);
+  transition: box-shadow var(--dur-base) var(--ease-standard);
 }
 .ez-ask:hover {
-  background: var(--ink-800);
+  box-shadow: 0 0 0 1px var(--ink-900), var(--shadow-lg);
+}
+.ez-ask.is-open {
+  background: var(--ink-900);
+  color: var(--white);
+}
+/* The head fills the disc and sits a little low, the way a portrait does. */
+.ez-ask picture,
+.ez-ask img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+.ez-ask.is-open picture {
+  display: none;
 }
 .ez-ask:focus-visible {
   outline: 2px solid var(--ion-mint-500);

@@ -71,8 +71,9 @@ function EZConsultant({ t }) {
 
   return (
     <React.Fragment>
-      {/* Icon only, like the assistant on the other iONE sites. The words
-          live in the label, so a screen reader and a hover both get them. */}
+      {/* The same figure that presents on gtlab.org, cropped to the head.
+          Icon only: the words live in the label, so a screen reader announces
+          it and a hover still shows it. */}
       <button
         type="button"
         className={`ez-ask${open ? ' is-open' : ''}`}
@@ -83,7 +84,14 @@ function EZConsultant({ t }) {
         onClick={() => setOpen((value) => !value)}
       >
         <span aria-hidden="true">
-          {open ? <Glyph.Close size={22} /> : <Glyph.Bot size={24} />}
+          {open ? (
+            <Glyph.Close size={22} />
+          ) : (
+            <picture>
+              <source srcSet="/assets/img/robopitch-head.webp" type="image/webp" />
+              <img src="/assets/img/robopitch-head.png" alt="" width="160" height="160" />
+            </picture>
+          )}
         </span>
       </button>
 
